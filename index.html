@@ -124,6 +124,7 @@
 
 .settings-layout{display:grid;grid-template-columns:205px minmax(0,1fr);gap:20px;padding:20px}
 .settings-tabs{display:flex;flex-direction:column;gap:5px}
+@media(max-width:700px){.settings-tabs{position:sticky;top:64px;z-index:8;background:#fff;display:flex;flex-direction:row;overflow-x:auto;overscroll-behavior-x:contain;white-space:nowrap;padding:7px 0;border-bottom:1px solid var(--line);scrollbar-width:thin}.settings-tabs .setting-tab{flex:0 0 auto}.settings-body{scroll-margin-top:120px}}
 .setting-tab{border:0;background:transparent;text-align:left;padding:12px;border-radius:9px;color:#65716a;font-weight:650;font-size:13px}
 .setting-tab.active,.setting-tab:hover{background:var(--soft);color:var(--accent)}
 .settings-body{min-width:0}.settings-section h3{font-size:17px;margin:2px 0 5px}
@@ -246,11 +247,12 @@
  <div class="toolbar"><div><h2>Business Settings</h2><div class="sub">Configure your store, invoices, stock rules and data backup.</div></div><button class="secondary" onclick="showDashboard()">← Dashboard</button></div>
  <div class="settings-layout">
   <div class="settings-tabs">
+   <button class="setting-tab" onclick="settingsTab('language',this)">🌐 Language / भाषा</button>
    <button class="setting-tab active" onclick="settingsTab('business',this)">🏢 Business profile</button>
    <button class="setting-tab" onclick="settingsTab('tax',this)">🧾 Tax & currency</button>
    <button class="setting-tab" onclick="settingsTab('invoice',this)">📄 Invoice settings</button>
    <button class="setting-tab" onclick="settingsTab('inventory',this)">📦 Inventory rules</button>
-   <button class="setting-tab" onclick="settingsTab('backup',this)">💾 Backup & data</button><button class="setting-tab" onclick="settingsTab('language',this)">🌐 Language / भाषा</button>
+   <button class="setting-tab" onclick="settingsTab('backup',this)">💾 Backup & data</button>
   </div>
   <div class="settings-body">
    <form id="settingsForm" onsubmit="saveSettings(event)">
