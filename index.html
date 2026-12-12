@@ -136,11 +136,43 @@
 .backup-card input{display:block;margin:10px 0 13px;max-width:100%;font-size:12px}
 .danger-card{border-color:#f0d6d4;background:#fffafa}.danger-button{border:1px solid #e5b9b6;background:#fff;color:#b34d48;border-radius:8px;padding:10px 13px;font-weight:650}
 @media(max-width:700px){.settings-layout{grid-template-columns:1fr;padding:13px;gap:12px}.settings-tabs{display:flex;flex-direction:row;overflow:auto;padding-bottom:5px}.setting-tab{white-space:nowrap;padding:10px;font-size:12px}.settings-grid{grid-template-columns:1fr;gap:12px}.settings-grid .field.full,.toggle-field{grid-column:auto}.settings-save{align-items:stretch;flex-direction:column}.settings-save button{width:100%;min-height:44px}.settings-panel>.toolbar{align-items:flex-start}.settings-panel>.toolbar .secondary{white-space:nowrap}}
+
+.bill-layout{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(240px,.8fr);gap:20px;padding:20px}
+.bill-form h3{font-size:15px;margin:0 0 13px}.bill-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.bill-grid .field input,.bill-grid .field select{width:100%;min-height:41px;border:1px solid var(--line);border-radius:8px;padding:9px}
+.bill-line-head{display:flex;align-items:center;justify-content:space-between;margin:22px 0 12px}
+.bill-line{display:grid;grid-template-columns:minmax(0,2fr) 75px 110px 35px;gap:8px;align-items:end;padding:10px;border:1px solid var(--line);border-radius:10px;margin-bottom:9px}
+.bill-line .field input,.bill-line .field select{width:100%;min-width:0;padding:9px;border:1px solid var(--line);border-radius:7px}
+.bill-line .field label{font-size:10px}.bill-remove{height:37px;border:1px solid var(--line);background:#fff;border-radius:7px;color:#b34d48}
+.bill-extra{margin-top:17px}.bill-total{margin-top:16px;padding:14px;background:#f7faf8;border-radius:10px}
+.bill-total-row{display:flex;justify-content:space-between;padding:5px 0;font-size:13px}.bill-total-row.grand{border-top:1px solid #dfe7e2;margin-top:7px;padding-top:12px;font-size:17px;font-weight:800;color:var(--accent)}
+.print-invoice-btn{width:100%;margin-top:15px;min-height:46px}
+.bill-preview{background:#f7f9f8;border:1px solid var(--line);border-radius:12px;padding:16px;align-self:start}
+.preview-label{font-size:10px;letter-spacing:1px;color:var(--muted);font-weight:800;margin-bottom:12px}
+#billSummary{font-size:13px;line-height:1.8}
+@media(max-width:760px){.bill-layout{grid-template-columns:1fr;padding:13px;gap:14px}.bill-grid{grid-template-columns:1fr 1fr}.bill-line{grid-template-columns:minmax(0,1fr) 64px 88px 32px;gap:5px;padding:7px}.bill-line .field input,.bill-line .field select{font-size:12px;padding:8px 5px}.bill-line .field label{font-size:9px}.bill-line-head{margin-top:18px}.bill-preview{order:2}}
+@media(max-width:370px){.bill-grid{grid-template-columns:1fr}.bill-line{grid-template-columns:minmax(0,1fr) 55px 75px 30px}}
+@media print{
+ @page{size:A4;margin:12mm}
+ body *{visibility:hidden!important}
+ #printInvoice,#printInvoice *{visibility:visible!important}
+ #printInvoice{display:block!important;position:absolute;left:0;top:0;width:100%;background:#fff;color:#111;font:12px Arial,sans-serif}
+ .print-head{display:flex;justify-content:space-between;border-bottom:2px solid #222;padding-bottom:12px;margin-bottom:14px}
+ .print-head h1{font-size:21px;margin:0 0 5px}.print-head p{margin:3px 0}
+ .print-title{text-align:center;font-weight:bold;text-decoration:underline;margin:12px 0 18px;font-size:15px}
+ .print-meta{display:flex;justify-content:space-between;margin-bottom:15px;line-height:1.7}
+ .print-table{width:100%;border-collapse:collapse;white-space:normal}
+ .print-table th,.print-table td{border:1px solid #777;padding:7px;text-align:left;font-size:11px}
+ .print-table th{text-align:center;background:#f1f1f1!important}
+ .print-numbers{margin:14px 0 0 auto;width:270px}.print-numbers div{display:flex;justify-content:space-between;padding:4px 0}
+ .print-words{margin-top:12px}.print-sign{display:flex;justify-content:space-between;margin-top:65px}
+ .print-footer{margin-top:25px;text-align:center;border-top:1px solid #999;padding-top:10px}
+}
 </style>
 </head>
 <body>
 <div class="app">
-<aside class="sidebar"><div class="brand"><div class="logo">F</div><span>FurniFlow</span></div><div class="nav-label">WORKSPACE</div><nav class="nav"><button class="active"><span class="ico">▦</span><span class="txt">Dashboard</span></button><button onclick="document.getElementById('inventory').scrollIntoView({behavior:'smooth'})"><span class="ico">▤</span><span class="txt">Inventory</span></button><button onclick="openModal()"><span class="ico">＋</span><span class="txt">Add product</span></button></nav><div class="nav-label">MANAGEMENT</div><nav class="nav"><button onclick="showToast('Sales module coming next')"><span class="ico">↗</span><span class="txt">Sales</span></button><button onclick="showToast('Reports module coming next')"><span class="ico">▥</span><span class="txt">Reports</span></button><button onclick="openSettings()"><span class="ico">⚙</span><span class="txt">Settings</span></button></nav><div class="side-bottom">Your furniture business, organised in one place.<br><b>FurniFlow v1.0</b></div></aside>
+<aside class="sidebar"><div class="brand"><div class="logo">F</div><span>FurniFlow</span></div><div class="nav-label">WORKSPACE</div><nav class="nav"><button class="active"><span class="ico">▦</span><span class="txt">Dashboard</span></button><button onclick="document.getElementById('inventory').scrollIntoView({behavior:'smooth'})"><span class="ico">▤</span><span class="txt">Inventory</span></button><button onclick="openModal()"><span class="ico">＋</span><span class="txt">Add product</span></button></nav><div class="nav-label">MANAGEMENT</div><nav class="nav"><button onclick="openBilling()"><span class="ico">↗</span><span class="txt">Sales</span></button><button onclick="showToast('Reports module coming next')"><span class="ico">▥</span><span class="txt">Reports</span></button><button onclick="openSettings()"><span class="ico">⚙</span><span class="txt">Settings</span></button></nav><div class="side-bottom">Your furniture business, organised in one place.<br><b>FurniFlow v1.0</b></div></aside>
 
 <nav class="mobile-nav" aria-label="Mobile navigation">
  <button class="active" data-tab="home" onclick="mobileGo('home',this)"><span class="m-ico">▦</span>Home</button>
@@ -157,13 +189,13 @@
  <button onclick="openModal();closeMobileMenu()">＋ Add product</button>
  <div class="drawer-group">MANAGEMENT</div>
  <button onclick="showToast('Stock In / Stock Out module coming next');closeMobileMenu()">⇅ Stock In / Stock Out</button>
- <button onclick="showToast('Sales Management module coming next');closeMobileMenu()">↗ Sales Management</button>
+ <button onclick="openBilling();closeMobileMenu()">↗ Sales Management</button>
  <button onclick="showToast('Purchase Management module coming next');closeMobileMenu()">🛒 Purchase Management</button>
  <button onclick="showToast('Customer Management module coming next');closeMobileMenu()">♙ Customer Management</button>
  <button onclick="showToast('Supplier Management module coming next');closeMobileMenu()">♧ Supplier Management</button>
  <button onclick="showToast('Expenses Management module coming next');closeMobileMenu()">₹ Expenses Management</button>
  <button onclick="showToast('Profit & Loss Reports module coming next');closeMobileMenu()">▥ Profit & Loss Reports</button>
- <button onclick="showToast('Invoice / Bill Printing module coming next');closeMobileMenu()">▧ Invoice / Bill Printing</button>
+ <button onclick="openBilling();closeMobileMenu()">▧ Invoice / Bill Printing</button>
  <button onclick="openSettings();closeMobileMenu()">⚙ Settings</button>
  <div class="drawer-note">FurniFlow v1.0<br>Furniture business management</div>
 </aside>
@@ -173,6 +205,34 @@
 <section class="stats"><div class="stat"><div class="stat-top">Total products <span class="stat-icon">▤</span></div><strong id="total">0</strong><small>Items in your catalogue</small></div><div class="stat"><div class="stat-top">Inventory value <span class="stat-icon">₹</span></div><strong id="value">Rs. 0</strong><small>Based on selling price × stock</small></div><div class="stat"><div class="stat-top">Low stock <span class="stat-icon">⚑</span></div><strong id="low">0</strong><small>Products need restocking</small></div><div class="stat"><div class="stat-top">Out of stock <span class="stat-icon">○</span></div><strong id="out">0</strong><small>Products unavailable</small></div></section>
 <section class="panel" id="inventory"><div class="toolbar"><h2>Product inventory</h2><div class="filters"><div class="search"><span>⌕</span><input id="search" placeholder="Search products..." oninput="render()"></div><select id="category" onchange="render()"><option value="">All categories</option><option>Living Room</option><option>Bedroom</option><option>Dining</option><option>Office</option><option>Outdoor</option><option>Other</option></select><select id="status" onchange="render()"><option value="">All stock</option><option value="in">In stock</option><option value="low">Low stock</option><option value="out">Out of stock</option></select></div></div><div class="table-wrap"><table><thead><tr><th>PRODUCT</th><th>CATEGORY</th><th>PRICE</th><th>STOCK</th><th>STATUS</th><th>ACTIONS</th></tr></thead><tbody id="rows"></tbody></table><div id="empty" class="empty" style="display:none">No products found. Add your first furniture item.</div></div><div class="footer"><span id="count">Showing 0 products</span><span>Inventory updates automatically</span></div></section>
 
+
+<section class="panel" id="billing" style="display:none;margin-top:18px">
+ <div class="toolbar"><div><h2>Sales & Tax Invoice</h2><div class="sub">Create a customer bill and print a professional tax invoice.</div></div><button class="secondary" onclick="backToInventory()">← Back</button></div>
+ <div class="bill-layout">
+  <div class="bill-form">
+   <h3>Customer details</h3>
+   <div class="bill-grid">
+    <div class="field"><label>Customer name *</label><input id="billCustomer" placeholder="Customer / company name" required></div>
+    <div class="field"><label>Customer phone</label><input id="billPhone" inputmode="tel" placeholder="98XXXXXXXX"></div>
+    <div class="field"><label>Customer address</label><input id="billAddress" placeholder="Address"></div>
+    <div class="field"><label>Customer PAN (if applicable)</label><input id="billPan" placeholder="Customer PAN"></div>
+    <div class="field"><label>Invoice date</label><input id="billDate" type="date"></div>
+    <div class="field"><label>Payment method</label><select id="billPayment"><option>Cash</option><option>Bank transfer</option><option>QR / Wallet</option><option>Credit</option></select></div>
+   </div>
+   <div class="bill-line-head"><h3>Invoice items</h3><button class="secondary" type="button" onclick="addBillLine()">＋ Add item</button></div>
+   <div id="billLines"></div>
+   <div class="bill-grid bill-extra">
+    <div class="field"><label>Discount (Rs.)</label><input id="billDiscount" type="number" min="0" value="0" oninput="calculateBill()"></div>
+    <div class="field"><label>VAT treatment</label><select id="billVat" onchange="calculateBill()"><option value="tax">VAT applicable</option><option value="exempt">VAT exempt / not applicable</option></select></div>
+    <div class="field full"><label>Notes (optional)</label><input id="billNotes" placeholder="Delivery details or other notes"></div>
+   </div>
+   <div class="bill-total" id="billTotal"></div>
+   <button class="primary print-invoice-btn" onclick="printTaxInvoice()">Print / Save Tax Invoice</button>
+   <p class="settings-help">Print dialog opens. Choose your printer or “Save as PDF”. Verify tax registration and invoice details before issuing.</p>
+  </div>
+  <aside class="bill-preview"><div class="preview-label">INVOICE SUMMARY</div><div id="billSummary"></div></aside>
+ </div>
+</section>
 <section class="panel settings-panel" id="settings" style="display:none;margin-top:18px">
  <div class="toolbar"><div><h2>Business Settings</h2><div class="sub">Configure your store, invoices, stock rules and data backup.</div></div><button class="secondary" onclick="showDashboard()">← Dashboard</button></div>
  <div class="settings-layout">
@@ -259,6 +319,18 @@ function showToast(s){let t=document.getElementById("toast");t.textContent=s;t.c
 
 const DEFAULT_SETTINGS={businessName:"",businessType:"Retail / Showroom",ownerName:"",phone:"",email:"",address:"",pan:"",website:"",currency:"NPR",numberFormat:"en-IN",vatEnabled:false,vatRate:13,priceIncludesVat:"false",invoicePrefix:"INV-",nextInvoice:1,invoiceFooter:"Thank you for shopping with us.",paymentNote:"",showPan:true,defaultThreshold:5,skuPrefix:"FUR",confirmDelete:true,allowNegative:false};
 let appSettings={...DEFAULT_SETTINGS,...JSON.parse(localStorage.getItem("furniflow-settings")||"{}")};
+
+let billLines=[];
+function openBilling(){document.getElementById("inventory").style.display="none";document.querySelector(".stats").style.display="none";document.querySelector(".heading").style.display="none";document.getElementById("settings").style.display="none";document.getElementById("billing").style.display="block";document.getElementById("billDate").value=new Date().toISOString().slice(0,10);document.getElementById("billVat").value=appSettings.vatEnabled?"tax":"exempt";billLines=[];addBillLine();window.scrollTo({top:0,behavior:"smooth"});}
+function backToInventory(){document.getElementById("billing").style.display="none";showDashboard();}
+function addBillLine(){billLines.push({productId:"",qty:1,rate:0});renderBillLines();}
+function renderBillLines(){document.getElementById("billLines").innerHTML=billLines.map((l,i)=>'<div class="bill-line"><div class="field"><label>Product / Description</label><select onchange="setBillProduct('+i+',this.value)"><option value="">Select product</option>'+products.map(p=>'<option value="'+p.id+'" '+(String(p.id)===String(l.productId)?"selected":"")+'>'+esc(p.name)+' — '+money(p.price)+' (Stock: '+p.stock+')</option>').join("")+'</select><input aria-label="Item description" placeholder="Or type item name" value="'+esc(l.description||"")+'" onchange="billLines['+i+'].description=this.value;calculateBill()"></div><div class="field"><label>Qty</label><input type="number" min="1" value="'+l.qty+'" onchange="billLines['+i+'].qty=Math.max(1,Number(this.value)||1);calculateBill()"></div><div class="field"><label>Rate (Rs.)</label><input type="number" min="0" value="'+l.rate+'" onchange="billLines['+i+'].rate=Math.max(0,Number(this.value)||0);calculateBill()"></div><button class="bill-remove" type="button" onclick="removeBillLine('+i+')">×</button></div>').join("");calculateBill();}
+function setBillProduct(i,id){const p=products.find(x=>String(x.id)===String(id));billLines[i].productId=id;billLines[i].description=p?p.name:"";billLines[i].rate=p?Number(p.price):0;renderBillLines();}
+function removeBillLine(i){billLines.splice(i,1);if(!billLines.length)addBillLine();else renderBillLines();}
+function billTotals(){const subtotal=billLines.reduce((s,l)=>s+(Number(l.qty)||0)*(Number(l.rate)||0),0);const discount=Math.min(subtotal,Math.max(0,Number(document.getElementById("billDiscount").value)||0));const taxable=Math.max(0,subtotal-discount);const vatEnabled=document.getElementById("billVat").value==="tax"&&!!appSettings.vatEnabled;const vat=vatEnabled?taxable*(Number(appSettings.vatRate)||13)/100:0;return{subtotal,discount,taxable,vat,total:taxable+vat,vatEnabled};}
+function calculateBill(){const t=billTotals();document.getElementById("billTotal").innerHTML='<div class="bill-total-row"><span>Subtotal</span><b>'+money(t.subtotal)+'</b></div><div class="bill-total-row"><span>Discount</span><b>− '+money(t.discount)+'</b></div><div class="bill-total-row"><span>Taxable amount</span><b>'+money(t.taxable)+'</b></div><div class="bill-total-row"><span>VAT ('+(t.vatEnabled?appSettings.vatRate:0)+'%)</span><b>'+money(t.vat)+'</b></div><div class="bill-total-row grand"><span>Grand total</span><span>'+money(t.total)+'</span></div>';document.getElementById("billSummary").innerHTML='<b>'+esc(document.getElementById("billCustomer").value||"Customer")+'</b><br>'+billLines.length+' line item(s)<br>Subtotal: '+money(t.subtotal)+'<br>VAT: '+money(t.vat)+'<br><b>Total: '+money(t.total)+'</b>'; }
+function numberWords(n){if(n===0)return"Zero";const ones=["","One","Two","Three","Four","Five","Six","Seven","Eight","Nine","Ten","Eleven","Twelve","Thirteen","Fourteen","Fifteen","Sixteen","Seventeen","Eighteen","Nineteen"],tens=["","","Twenty","Thirty","Forty","Fifty","Sixty","Seventy","Eighty","Ninety"];function under(x){if(x<20)return ones[x];if(x<100)return tens[Math.floor(x/10)]+(x%10?" "+ones[x%10]:"");if(x<1000)return ones[Math.floor(x/100)]+" Hundred"+(x%100?" "+under(x%100):"");return"";}let num=Math.floor(n);if(num>=10000000)return under(Math.floor(num/10000000))+" Crore "+numberWords(num%10000000);if(num>=100000)return under(Math.floor(num/100000))+" Lakh "+numberWords(num%100000);if(num>=1000)return under(Math.floor(num/1000))+" Thousand "+numberWords(num%1000);return under(num);}
+function printTaxInvoice(){const customer=document.getElementById("billCustomer").value.trim();if(!customer){showToast("Enter customer name first");document.getElementById("billCustomer").focus();return;}if(!billLines.length||billLines.some(l=>!l.description&&!l.productId||!(Number(l.qty)>0)||!(Number(l.rate)>=0))){showToast("Please complete invoice items");return;}const t=billTotals();const invNo=(appSettings.invoicePrefix||"INV-")+String(appSettings.nextInvoice||1).padStart(5,"0");const date=document.getElementById("billDate").value;const rows=billLines.map((l,i)=>'<tr><td>'+(i+1)+'</td><td>'+esc(l.description||"Item")+'</td><td>'+l.qty+'</td><td>'+money(l.rate)+'</td><td>'+money(l.qty*l.rate)+'</td></tr>').join("");const w=window.open("","_blank","width=900,height=700");if(!w){showToast("Allow pop-ups to print invoice");return;}const s=appSettings;w.document.write('<!doctype html><html><head><title>Tax Invoice '+invNo+'</title><style>body{font:12px Arial,sans-serif;color:#111;margin:30px}.head{display:flex;justify-content:space-between;border-bottom:2px solid #222;padding-bottom:12px}.head h1{font-size:22px;margin:0 0 6px}.title{text-align:center;font-weight:bold;text-decoration:underline;margin:18px}.meta{display:flex;justify-content:space-between;line-height:1.8;margin-bottom:15px}.items{width:100%;border-collapse:collapse}.items th,.items td{border:1px solid #777;padding:8px}.items th{background:#eee}.totals{margin:15px 0 0 auto;width:270px}.totals div{display:flex;justify-content:space-between;padding:5px}.grand{border-top:2px solid #222;font-weight:bold;font-size:15px}.sign{display:flex;justify-content:space-between;margin-top:75px}.foot{text-align:center;border-top:1px solid #999;padding-top:10px;margin-top:25px}@media print{body{margin:12mm}}</style></head><body><div class="head"><div><h1>'+esc(s.businessName||"Your Furniture Store")+'</h1><div>'+esc(s.address||"")+'</div><div>Phone: '+esc(s.phone||"")+' | Email: '+esc(s.email||"")+'</div>'+(s.showPan&&s.pan?'<div>PAN: '+esc(s.pan)+'</div>':'')+'</div><div><b>Invoice No:</b> '+esc(invNo)+'<br><b>Date:</b> '+esc(date)+'</div></div><div class="title">TAX INVOICE</div><div class="meta"><div><b>Buyer details</b><br>Name: '+esc(customer)+'<br>Address: '+esc(document.getElementById("billAddress").value)+'<br>Phone: '+esc(document.getElementById("billPhone").value)+'<br>Buyer PAN: '+esc(document.getElementById("billPan").value)+'</div><div><b>Payment:</b> '+esc(document.getElementById("billPayment").value)+'</div></div><table class="items"><thead><tr><th>S.N.</th><th>Description</th><th>Qty</th><th>Rate</th><th>Amount</th></tr></thead><tbody>'+rows+'</tbody></table><div class="totals"><div><span>Subtotal</span><b>'+money(t.subtotal)+'</b></div><div><span>Discount</span><b>'+money(t.discount)+'</b></div><div><span>Taxable amount</span><b>'+money(t.taxable)+'</b></div><div><span>VAT ('+(t.vatEnabled?s.vatRate:0)+'%)</span><b>'+money(t.vat)+'</b></div><div class="grand"><span>Total</span><span>'+money(t.total)+'</span></div></div><p><b>Amount in words:</b> '+numberWords(t.total)+' Rupees Only</p><p><b>Notes:</b> '+esc(document.getElementById("billNotes").value)+'</p><p>'+esc(s.paymentNote||"")+'</p><div class="sign"><span>Customer Signature</span><span>Prepared By / Authorised Signature</span></div><div class="foot">'+esc(s.invoiceFooter||"Thank you for your business.")+'</div><script>window.onload=function(){window.print()}<\/script></body></html>');w.document.close();appSettings.nextInvoice=Number(appSettings.nextInvoice||1)+1;localStorage.setItem("furniflow-settings",JSON.stringify(appSettings));}
 function openSettings(){document.getElementById("inventory").style.display="none";document.querySelector(".stats").style.display="none";document.querySelector(".heading").style.display="none";document.getElementById("settings").style.display="block";document.querySelectorAll(".nav button").forEach(b=>b.classList.remove("active"));fillSettings();window.scrollTo({top:0,behavior:"smooth"});}
 function showDashboard(){document.getElementById("inventory").style.display="";document.querySelector(".stats").style.display="";document.querySelector(".heading").style.display="";document.getElementById("settings").style.display="none";window.scrollTo({top:0,behavior:"smooth"});}
 function settingsTab(key,btn){document.querySelectorAll(".settings-section").forEach(s=>s.hidden=s.dataset.settings!==key);document.querySelectorAll(".setting-tab").forEach(b=>b.classList.toggle("active",b===btn));}
@@ -271,7 +343,7 @@ function mobileGo(where,btn){
  closeMobileMenu();
  if(where==="home"){window.scrollTo({top:0,behavior:"smooth"});}
  if(where==="inventory"){document.getElementById("inventory").scrollIntoView({behavior:"smooth",block:"start"});}
- if(where==="sales"){showToast("Sales Management module coming next");}
+ if(where==="sales"){openBilling();}
  document.querySelectorAll(".mobile-nav button").forEach(b=>b.classList.toggle("active",b===btn || (!btn && b.dataset.tab===where)));
 }
 function openMobileMenu(){document.getElementById("mobileDrawer").classList.add("show");document.getElementById("drawerBackdrop").classList.add("show");document.querySelectorAll(".mobile-nav button").forEach(b=>b.classList.toggle("active",b.dataset.tab==="more"));}
