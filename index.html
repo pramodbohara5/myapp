@@ -118,11 +118,29 @@
   .field.full{grid-column:auto}
 }
 
+
+.settings-layout{display:grid;grid-template-columns:205px minmax(0,1fr);gap:20px;padding:20px}
+.settings-tabs{display:flex;flex-direction:column;gap:5px}
+.setting-tab{border:0;background:transparent;text-align:left;padding:12px;border-radius:9px;color:#65716a;font-weight:650;font-size:13px}
+.setting-tab.active,.setting-tab:hover{background:var(--soft);color:var(--accent)}
+.settings-body{min-width:0}.settings-section h3{font-size:17px;margin:2px 0 5px}
+.settings-help{font-size:12px;color:var(--muted);line-height:1.5}
+.settings-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:20px}
+.settings-grid .field textarea{width:100%;resize:vertical;padding:10px;border:1px solid var(--line);border-radius:8px;font:inherit}
+.toggle-field{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;flex-direction:row;padding:13px;border:1px solid var(--line);border-radius:10px}
+.toggle-field div{display:flex;flex-direction:column;gap:4px}.toggle-field b{font-size:13px}.toggle-field small{font-size:11px;color:var(--muted)}
+.toggle-field input{width:19px;height:19px;accent-color:var(--accent)}
+.settings-save{display:flex;align-items:center;justify-content:space-between;gap:12px;border-top:1px solid var(--line);margin-top:22px;padding-top:17px}
+.backup-card{padding:16px;border:1px solid var(--line);border-radius:11px;margin-top:13px}
+.backup-card p{font-size:12px;color:var(--muted);line-height:1.5;margin:6px 0 13px}
+.backup-card input{display:block;margin:10px 0 13px;max-width:100%;font-size:12px}
+.danger-card{border-color:#f0d6d4;background:#fffafa}.danger-button{border:1px solid #e5b9b6;background:#fff;color:#b34d48;border-radius:8px;padding:10px 13px;font-weight:650}
+@media(max-width:700px){.settings-layout{grid-template-columns:1fr;padding:13px;gap:12px}.settings-tabs{display:flex;flex-direction:row;overflow:auto;padding-bottom:5px}.setting-tab{white-space:nowrap;padding:10px;font-size:12px}.settings-grid{grid-template-columns:1fr;gap:12px}.settings-grid .field.full,.toggle-field{grid-column:auto}.settings-save{align-items:stretch;flex-direction:column}.settings-save button{width:100%;min-height:44px}.settings-panel>.toolbar{align-items:flex-start}.settings-panel>.toolbar .secondary{white-space:nowrap}}
 </style>
 </head>
 <body>
 <div class="app">
-<aside class="sidebar"><div class="brand"><div class="logo">F</div><span>FurniFlow</span></div><div class="nav-label">WORKSPACE</div><nav class="nav"><button class="active"><span class="ico">▦</span><span class="txt">Dashboard</span></button><button onclick="document.getElementById('inventory').scrollIntoView({behavior:'smooth'})"><span class="ico">▤</span><span class="txt">Inventory</span></button><button onclick="openModal()"><span class="ico">＋</span><span class="txt">Add product</span></button></nav><div class="nav-label">MANAGEMENT</div><nav class="nav"><button onclick="showToast('Sales module coming next')"><span class="ico">↗</span><span class="txt">Sales</span></button><button onclick="showToast('Reports module coming next')"><span class="ico">▥</span><span class="txt">Reports</span></button><button onclick="showToast('Settings coming next')"><span class="ico">⚙</span><span class="txt">Settings</span></button></nav><div class="side-bottom">Your furniture business, organised in one place.<br><b>FurniFlow v1.0</b></div></aside>
+<aside class="sidebar"><div class="brand"><div class="logo">F</div><span>FurniFlow</span></div><div class="nav-label">WORKSPACE</div><nav class="nav"><button class="active"><span class="ico">▦</span><span class="txt">Dashboard</span></button><button onclick="document.getElementById('inventory').scrollIntoView({behavior:'smooth'})"><span class="ico">▤</span><span class="txt">Inventory</span></button><button onclick="openModal()"><span class="ico">＋</span><span class="txt">Add product</span></button></nav><div class="nav-label">MANAGEMENT</div><nav class="nav"><button onclick="showToast('Sales module coming next')"><span class="ico">↗</span><span class="txt">Sales</span></button><button onclick="showToast('Reports module coming next')"><span class="ico">▥</span><span class="txt">Reports</span></button><button onclick="openSettings()"><span class="ico">⚙</span><span class="txt">Settings</span></button></nav><div class="side-bottom">Your furniture business, organised in one place.<br><b>FurniFlow v1.0</b></div></aside>
 
 <nav class="mobile-nav" aria-label="Mobile navigation">
  <button class="active" data-tab="home" onclick="mobileGo('home',this)"><span class="m-ico">▦</span>Home</button>
@@ -146,7 +164,7 @@
  <button onclick="showToast('Expenses Management module coming next');closeMobileMenu()">₹ Expenses Management</button>
  <button onclick="showToast('Profit & Loss Reports module coming next');closeMobileMenu()">▥ Profit & Loss Reports</button>
  <button onclick="showToast('Invoice / Bill Printing module coming next');closeMobileMenu()">▧ Invoice / Bill Printing</button>
- <button onclick="showToast('Settings coming next');closeMobileMenu()">⚙ Settings</button>
+ <button onclick="openSettings();closeMobileMenu()">⚙ Settings</button>
  <div class="drawer-note">FurniFlow v1.0<br>Furniture business management</div>
 </aside>
 
@@ -154,6 +172,72 @@
 <div class="content"><div class="heading"><div><h1>Good day, welcome back 👋</h1><div class="sub">Here's what's happening with your furniture store today.</div></div><button class="primary" onclick="openModal()">＋ Add product</button></div>
 <section class="stats"><div class="stat"><div class="stat-top">Total products <span class="stat-icon">▤</span></div><strong id="total">0</strong><small>Items in your catalogue</small></div><div class="stat"><div class="stat-top">Inventory value <span class="stat-icon">₹</span></div><strong id="value">Rs. 0</strong><small>Based on selling price × stock</small></div><div class="stat"><div class="stat-top">Low stock <span class="stat-icon">⚑</span></div><strong id="low">0</strong><small>Products need restocking</small></div><div class="stat"><div class="stat-top">Out of stock <span class="stat-icon">○</span></div><strong id="out">0</strong><small>Products unavailable</small></div></section>
 <section class="panel" id="inventory"><div class="toolbar"><h2>Product inventory</h2><div class="filters"><div class="search"><span>⌕</span><input id="search" placeholder="Search products..." oninput="render()"></div><select id="category" onchange="render()"><option value="">All categories</option><option>Living Room</option><option>Bedroom</option><option>Dining</option><option>Office</option><option>Outdoor</option><option>Other</option></select><select id="status" onchange="render()"><option value="">All stock</option><option value="in">In stock</option><option value="low">Low stock</option><option value="out">Out of stock</option></select></div></div><div class="table-wrap"><table><thead><tr><th>PRODUCT</th><th>CATEGORY</th><th>PRICE</th><th>STOCK</th><th>STATUS</th><th>ACTIONS</th></tr></thead><tbody id="rows"></tbody></table><div id="empty" class="empty" style="display:none">No products found. Add your first furniture item.</div></div><div class="footer"><span id="count">Showing 0 products</span><span>Inventory updates automatically</span></div></section>
+
+<section class="panel settings-panel" id="settings" style="display:none;margin-top:18px">
+ <div class="toolbar"><div><h2>Business Settings</h2><div class="sub">Configure your store, invoices, stock rules and data backup.</div></div><button class="secondary" onclick="showDashboard()">← Dashboard</button></div>
+ <div class="settings-layout">
+  <div class="settings-tabs">
+   <button class="setting-tab active" onclick="settingsTab('business',this)">🏢 Business profile</button>
+   <button class="setting-tab" onclick="settingsTab('tax',this)">🧾 Tax & currency</button>
+   <button class="setting-tab" onclick="settingsTab('invoice',this)">📄 Invoice settings</button>
+   <button class="setting-tab" onclick="settingsTab('inventory',this)">📦 Inventory rules</button>
+   <button class="setting-tab" onclick="settingsTab('backup',this)">💾 Backup & data</button>
+  </div>
+  <div class="settings-body">
+   <form id="settingsForm" onsubmit="saveSettings(event)">
+    <div class="settings-section" data-settings="business">
+     <h3>Business profile</h3><p class="settings-help">These details can be used on invoices and reports.</p>
+     <div class="settings-grid">
+      <div class="field full"><label>Business / Store name</label><input name="businessName" placeholder="e.g. Bohara Furniture House"></div>
+      <div class="field"><label>Business type</label><select name="businessType"><option>Retail / Showroom</option><option>Wholesale</option><option>Manufacturing</option><option>Retail + Wholesale</option><option>Manufacturing + Retail</option><option>Other</option></select></div>
+      <div class="field"><label>Owner / Contact person</label><input name="ownerName" placeholder="Full name"></div>
+      <div class="field"><label>Phone number</label><input name="phone" inputmode="tel" placeholder="98XXXXXXXX"></div>
+      <div class="field"><label>Email address</label><input name="email" type="email" placeholder="you@example.com"></div>
+      <div class="field full"><label>Business address</label><textarea name="address" rows="2" placeholder="Street, area, city, district"></textarea></div>
+      <div class="field"><label>PAN number</label><input name="pan" placeholder="PAN / registration number"></div>
+      <div class="field"><label>Website (optional)</label><input name="website" placeholder="https://"></div>
+     </div>
+    </div>
+    <div class="settings-section" data-settings="tax" hidden>
+     <h3>Tax & currency</h3><p class="settings-help">Nepalese Rupees is the default currency. VAT is optional and can be enabled when applicable.</p>
+     <div class="settings-grid">
+      <div class="field"><label>Currency</label><select name="currency"><option value="NPR">NPR — Nepalese Rupees (Rs.)</option></select></div>
+      <div class="field"><label>Price display</label><select name="numberFormat"><option value="en-IN">1,00,000 (South Asian)</option><option value="en-US">100,000 (International)</option></select></div>
+      <div class="field full toggle-field"><div><b>Enable VAT on invoices</b><small>VAT will only be calculated when enabled.</small></div><input name="vatEnabled" type="checkbox"></div>
+      <div class="field"><label>VAT rate (%)</label><input name="vatRate" type="number" min="0" max="100" step="0.01" value="13"></div>
+      <div class="field"><label>Default price entry</label><select name="priceIncludesVat"><option value="false">Prices exclude VAT</option><option value="true">Prices include VAT</option></select></div>
+     </div>
+    </div>
+    <div class="settings-section" data-settings="invoice" hidden>
+     <h3>Invoice & billing</h3><p class="settings-help">Set the invoice numbering and standard footer information.</p>
+     <div class="settings-grid">
+      <div class="field"><label>Invoice prefix</label><input name="invoicePrefix" placeholder="INV-"></div>
+      <div class="field"><label>Next invoice number</label><input name="nextInvoice" type="number" min="1" value="1"></div>
+      <div class="field full"><label>Invoice footer / thank-you note</label><textarea name="invoiceFooter" rows="3" placeholder="Thank you for shopping with us."></textarea></div>
+      <div class="field full"><label>Payment instructions</label><textarea name="paymentNote" rows="2" placeholder="Cash / Bank transfer / QR payment details"></textarea></div>
+      <div class="field full toggle-field"><div><b>Show business PAN on invoice</b><small>Display the PAN number from your business profile.</small></div><input name="showPan" type="checkbox" checked></div>
+     </div>
+    </div>
+    <div class="settings-section" data-settings="inventory" hidden>
+     <h3>Inventory rules</h3><p class="settings-help">Choose default stock alerts and how stock adjustments should behave.</p>
+     <div class="settings-grid">
+      <div class="field"><label>Default low-stock alert quantity</label><input name="defaultThreshold" type="number" min="0" value="5"></div>
+      <div class="field"><label>SKU prefix</label><input name="skuPrefix" placeholder="FUR"></div>
+      <div class="field full toggle-field"><div><b>Warn before deleting a product</b><small>Ask for confirmation before removing an item.</small></div><input name="confirmDelete" type="checkbox" checked></div>
+      <div class="field full toggle-field"><div><b>Allow stock to go below zero</b><small>Usually keep this disabled to prevent negative stock.</small></div><input name="allowNegative" type="checkbox"></div>
+     </div>
+    </div>
+    <div class="settings-section" data-settings="backup" hidden>
+     <h3>Backup & data management</h3><p class="settings-help">Your current records are saved in this browser on this device. Export backups regularly.</p>
+     <div class="backup-card"><b>Download a full backup</b><p>Exports your products and settings as a JSON file. Keep it somewhere safe.</p><button type="button" class="primary" onclick="exportBackup()">↓ Download backup</button></div>
+     <div class="backup-card"><b>Restore from backup</b><p>Choose a FurniFlow backup JSON file. Restoring replaces the current products and settings on this device.</p><input id="backupFile" type="file" accept=".json,application/json"><button type="button" class="secondary" onclick="importBackup()">Restore backup</button></div>
+     <div class="backup-card danger-card"><b>Clear all app data</b><p>Permanently removes saved products and settings from this browser. Download a backup first.</p><button type="button" class="danger-button" onclick="resetAllData()">Clear all data</button></div>
+    </div>
+    <div class="settings-save"><span id="settingsSaved" class="settings-help">Changes are saved on this device only.</span><button type="submit" class="primary">Save settings</button></div>
+   </form>
+  </div>
+ </div>
+</section>
 </div></main></div>
 <div class="modal-back" id="modal"><div class="modal"><h2 id="modalTitle">Add new product</h2><p>Enter the details of your furniture item below.</p><form id="productForm"><div class="form-grid"><div class="field full"><label>Product name *</label><input id="name" required placeholder="e.g. Modern 3-seater sofa"></div><div class="field"><label>SKU / Code</label><input id="sku" placeholder="e.g. SOF-001"></div><div class="field"><label>Category *</label><select id="cat" required><option value="">Select category</option><option>Living Room</option><option>Bedroom</option><option>Dining</option><option>Office</option><option>Outdoor</option><option>Other</option></select></div><div class="field"><label>Selling price (Rs.) *</label><input id="price" type="number" min="0" required placeholder="25000"></div><div class="field"><label>Quantity in stock *</label><input id="stock" type="number" min="0" required placeholder="10"></div><div class="field full"><label>Low-stock alert at</label><input id="threshold" type="number" min="0" value="5"></div></div><div class="modal-actions"><button type="button" class="secondary" onclick="closeModal()">Cancel</button><button class="primary" type="submit">Save product</button></div></form></div></div><div class="toast" id="toast"></div>
 <script>
@@ -172,6 +256,17 @@ function adjust(id,delta){let p=products.find(x=>x.id===id);p.stock=Math.max(0,p
 function removeProduct(id){let p=products.find(x=>x.id===id);if(confirm('Delete "'+p.name+'"? This cannot be undone.')){products=products.filter(x=>x.id!==id);save();showToast("Product deleted")}}
 function showToast(s){let t=document.getElementById("toast");t.textContent=s;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),2200)}
 
+
+const DEFAULT_SETTINGS={businessName:"",businessType:"Retail / Showroom",ownerName:"",phone:"",email:"",address:"",pan:"",website:"",currency:"NPR",numberFormat:"en-IN",vatEnabled:false,vatRate:13,priceIncludesVat:"false",invoicePrefix:"INV-",nextInvoice:1,invoiceFooter:"Thank you for shopping with us.",paymentNote:"",showPan:true,defaultThreshold:5,skuPrefix:"FUR",confirmDelete:true,allowNegative:false};
+let appSettings={...DEFAULT_SETTINGS,...JSON.parse(localStorage.getItem("furniflow-settings")||"{}")};
+function openSettings(){document.getElementById("inventory").style.display="none";document.querySelector(".stats").style.display="none";document.querySelector(".heading").style.display="none";document.getElementById("settings").style.display="block";document.querySelectorAll(".nav button").forEach(b=>b.classList.remove("active"));fillSettings();window.scrollTo({top:0,behavior:"smooth"});}
+function showDashboard(){document.getElementById("inventory").style.display="";document.querySelector(".stats").style.display="";document.querySelector(".heading").style.display="";document.getElementById("settings").style.display="none";window.scrollTo({top:0,behavior:"smooth"});}
+function settingsTab(key,btn){document.querySelectorAll(".settings-section").forEach(s=>s.hidden=s.dataset.settings!==key);document.querySelectorAll(".setting-tab").forEach(b=>b.classList.toggle("active",b===btn));}
+function fillSettings(){const form=document.getElementById("settingsForm");Object.entries(appSettings).forEach(([k,v])=>{const el=form.elements[k];if(!el)return;if(el.type==="checkbox")el.checked=!!v;else el.value=v??"";});}
+function saveSettings(e){e.preventDefault();const form=e.target;Object.keys(DEFAULT_SETTINGS).forEach(k=>{const el=form.elements[k];if(!el)return;appSettings[k]=el.type==="checkbox"?el.checked:el.type==="number"?Number(el.value):el.value;});localStorage.setItem("furniflow-settings",JSON.stringify(appSettings));document.getElementById("settingsSaved").textContent="Saved successfully on this device.";showToast("Settings saved");}
+function exportBackup(){const payload={app:"FurniFlow",version:1,exportedAt:new Date().toISOString(),products,settings:appSettings};const blob=new Blob([JSON.stringify(payload,null,2)],{type:"application/json"});const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download="furniflow-backup-"+new Date().toISOString().slice(0,10)+".json";a.click();URL.revokeObjectURL(url);showToast("Backup downloaded");}
+function importBackup(){const file=document.getElementById("backupFile").files[0];if(!file){showToast("Please select a backup file first");return;}const reader=new FileReader();reader.onload=()=>{try{const data=JSON.parse(reader.result);if(!data||data.app!=="FurniFlow"||!Array.isArray(data.products)||!data.settings)throw new Error("Invalid backup");if(!confirm("Restore this backup? Current products and settings will be replaced."))return;products=data.products;appSettings={...DEFAULT_SETTINGS,...data.settings};localStorage.setItem("furniflow-products",JSON.stringify(products));localStorage.setItem("furniflow-settings",JSON.stringify(appSettings));render();fillSettings();showToast("Backup restored");}catch(err){showToast("Invalid backup file");}};reader.readAsText(file);}
+function resetAllData(){if(!confirm("Are you sure? This permanently deletes all FurniFlow products and settings stored in this browser."))return;if(!confirm("Final confirmation: delete all saved data? Download a backup first if needed."))return;localStorage.removeItem("furniflow-products");localStorage.removeItem("furniflow-settings");products=starter.map(p=>({...p}));appSettings={...DEFAULT_SETTINGS};save();fillSettings();showToast("App data cleared");}
 function mobileGo(where,btn){
  closeMobileMenu();
  if(where==="home"){window.scrollTo({top:0,behavior:"smooth"});}
