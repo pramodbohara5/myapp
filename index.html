@@ -8,11 +8,76 @@
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}button,input,select{font:inherit}button{cursor:pointer}.app{display:flex;min-height:100vh}.sidebar{width:240px;background:#fff;border-right:1px solid var(--line);padding:26px 17px;display:flex;flex-direction:column}.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px;margin:0 10px 38px}.logo{width:34px;height:34px;border-radius:11px;background:var(--accent);color:white;display:grid;place-items:center;font-size:18px}.nav-label{font-size:10px;color:#a0a8b1;letter-spacing:1.5px;font-weight:700;margin:18px 12px 9px}.nav button{width:100%;border:0;background:transparent;text-align:left;padding:12px;border-radius:9px;color:#737d89;margin:2px 0;display:flex;gap:12px;align-items:center}.nav button.active,.nav button:hover{background:var(--soft);color:var(--accent);font-weight:700}.nav .ico{width:18px;text-align:center}.side-bottom{margin-top:auto;padding:14px;background:#f7f8f7;border-radius:12px;color:#68746e;font-size:12px;line-height:1.6}.main{flex:1;min-width:0}.topbar{height:76px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 34px}.crumb{color:var(--muted);font-size:13px}.user{display:flex;align-items:center;gap:10px;font-weight:650}.avatar{width:34px;height:34px;border-radius:50%;background:#e8eee9;color:var(--accent);display:grid;place-items:center;font-weight:800}.content{padding:30px 34px;max-width:1500px;margin:auto}.heading{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:25px}.heading h1{font-size:25px;margin:0 0 6px;letter-spacing:-.6px}.sub{color:var(--muted);font-size:13px}.primary{background:var(--accent);color:#fff;border:0;border-radius:9px;padding:11px 16px;font-weight:650;box-shadow:0 4px 10px #315f5222}.primary:hover{background:#264d41}.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-bottom:23px}.stat,.panel{background:var(--panel);border:1px solid var(--line);border-radius:13px;box-shadow:var(--shadow)}.stat{padding:18px}.stat-top{display:flex;justify-content:space-between;color:var(--muted);font-size:12px}.stat-icon{width:33px;height:33px;background:var(--soft);border-radius:9px;display:grid;place-items:center;color:var(--accent);font-size:16px}.stat strong{display:block;font-size:25px;margin:12px 0 4px;letter-spacing:-.6px}.stat small{color:var(--muted)}.toolbar{display:flex;justify-content:space-between;gap:12px;padding:17px 18px;border-bottom:1px solid var(--line);align-items:center}.toolbar h2{font-size:15px;margin:0}.filters{display:flex;gap:9px}.search{position:relative}.search input{width:230px;padding:9px 12px 9px 34px;border:1px solid var(--line);border-radius:8px;outline:none}.search span{position:absolute;left:11px;top:8px;color:#9aa2ab}select{padding:9px 11px;border:1px solid var(--line);border-radius:8px;background:#fff;color:#59636e;outline:none}.table-wrap{overflow:auto}table{width:100%;border-collapse:collapse;white-space:nowrap}th{text-align:left;color:#929ba5;font-size:10px;letter-spacing:.8px;font-weight:700;padding:13px 18px;background:#fcfcfd}td{padding:15px 18px;border-top:1px solid #f0f2f4;font-size:13px}tbody tr:hover{background:#fcfdfc}.product{display:flex;align-items:center;gap:11px}.thumb{width:40px;height:40px;border-radius:9px;background:#f1eee8;display:grid;place-items:center;font-size:21px}.pname{font-weight:700}.sku{font-size:11px;color:#9aa2ab;margin-top:4px}.pill{padding:5px 9px;border-radius:20px;font-size:11px;font-weight:650;background:#edf5ef;color:#47805a}.pill.low{background:#fff4e7;color:#b67a35}.pill.out{background:#fceeed;color:#bd5b55}.actions button{border:0;background:transparent;color:#77828c;padding:5px 7px;border-radius:6px}.actions button:hover{background:#edf2ef;color:var(--accent)}.empty{text-align:center;color:var(--muted);padding:35px}.footer{display:flex;justify-content:space-between;color:#9aa2ab;font-size:11px;padding:14px 18px}.modal-back{position:fixed;inset:0;background:#17231f66;display:none;align-items:center;justify-content:center;padding:18px;z-index:5}.modal-back.show{display:flex}.modal{background:#fff;border-radius:15px;width:min(480px,100%);padding:24px;box-shadow:0 20px 70px #0002}.modal h2{margin:0 0 5px;font-size:19px}.modal p{color:var(--muted);font-size:12px;margin:0 0 20px}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:13px}.field{display:flex;flex-direction:column;gap:6px}.field.full{grid-column:1/-1}.field label{font-size:12px;font-weight:650;color:#626d78}.field input,.field select{width:100%;padding:10px;border:1px solid var(--line);border-radius:8px}.modal-actions{display:flex;justify-content:flex-end;gap:9px;margin-top:22px}.secondary{background:#fff;border:1px solid var(--line);border-radius:9px;padding:10px 14px;color:#626d78}.toast{position:fixed;bottom:22px;right:22px;background:#253d34;color:white;padding:12px 17px;border-radius:9px;box-shadow:var(--shadow);display:none;z-index:9}.toast.show{display:block}
 @media(max-width:900px){.sidebar{width:70px;padding:20px 10px}.brand{margin:0 7px 35px}.brand span:last-child,.nav-label,.nav button .txt,.side-bottom{display:none}.nav button{justify-content:center;padding:13px 5px}.nav .ico{font-size:17px}.stats{grid-template-columns:repeat(2,1fr)}.content{padding:24px 18px}.topbar{padding:0 20px}}
 @media(max-width:600px){.sidebar{width:56px;padding:15px 6px}.brand{margin:0 4px 28px}.logo{width:32px;height:32px}.topbar{height:62px;padding:0 14px}.content{padding:20px 12px}.heading{align-items:flex-start}.heading h1{font-size:21px}.stats{gap:9px}.stat{padding:13px}.stat strong{font-size:21px}.stat-top{font-size:11px}.toolbar{align-items:flex-start;flex-direction:column}.filters{width:100%;flex-wrap:wrap}.search{flex:1}.search input{width:100%}.filters select{flex:1;min-width:120px}.primary{padding:10px 11px;font-size:12px}.heading .sub{max-width:210px}.form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}}
+
+/* Mobile-first navigation enhancements */
+.mobile-nav,.mobile-drawer,.drawer-backdrop{display:none}
+@media(max-width:600px){
+  .sidebar{display:none}
+  .topbar{padding-left:14px;padding-right:14px}
+  .content{padding:16px 12px 94px}
+  .heading{gap:10px}
+  .heading h1{font-size:19px}
+  .heading .sub{font-size:12px;line-height:1.45}
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .stat strong{font-size:20px}
+  .mobile-nav{display:grid;grid-template-columns:repeat(4,1fr);position:fixed;z-index:20;bottom:0;left:0;right:0;padding:7px 8px calc(7px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid var(--line);box-shadow:0 -8px 24px #25372b12}
+  .mobile-nav button{border:0;background:transparent;color:#7d8794;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:5px 2px;font-size:10px;font-weight:650;min-height:48px}
+  .mobile-nav button .m-ico{font-size:19px;line-height:1.1}
+  .mobile-nav button.active{color:var(--accent)}
+  .mobile-nav button.active .m-ico{background:var(--soft);border-radius:10px;padding:4px 12px}
+  .drawer-backdrop{display:block;position:fixed;inset:0;background:#17231f66;z-index:29;opacity:0;visibility:hidden;transition:.2s}
+  .drawer-backdrop.show{opacity:1;visibility:visible}
+  .mobile-drawer{display:flex;position:fixed;z-index:30;top:0;right:0;bottom:0;width:min(310px,86vw);background:#fff;box-shadow:-12px 0 35px #0002;transform:translateX(105%);transition:transform .22s ease;flex-direction:column;padding:22px 16px calc(20px + env(safe-area-inset-bottom));overflow:auto}
+  .mobile-drawer.show{transform:translateX(0)}
+  .drawer-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:22px;font-size:17px;font-weight:800}
+  .drawer-head button{border:0;background:#f2f4f3;border-radius:9px;width:36px;height:36px;font-size:20px}
+  .drawer-group{font-size:10px;letter-spacing:1.3px;color:#a0a8b1;font-weight:800;margin:14px 10px 7px}
+  .mobile-drawer>button{border:0;background:transparent;text-align:left;padding:13px 12px;border-radius:10px;color:#53615a;font-weight:600;display:flex;align-items:center;gap:12px}
+  .mobile-drawer>button:active,.mobile-drawer>button:hover{background:var(--soft);color:var(--accent)}
+  .mobile-drawer .drawer-note{margin-top:auto;background:#f7f8f7;border-radius:12px;padding:13px;color:#68746e;font-size:12px;line-height:1.6}
+  .toolbar{padding:14px 12px}
+  .table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+  table{min-width:720px}
+  .footer{padding:12px;gap:8px;flex-wrap:wrap}
+  .modal-back{align-items:flex-end;padding:0}
+  .modal{width:100%;max-height:90dvh;overflow:auto;border-radius:18px 18px 0 0;padding:22px 17px calc(20px + env(safe-area-inset-bottom))}
+  .form-grid{grid-template-columns:1fr 1fr}
+  .field.full{grid-column:1/-1}
+  .toast{left:14px;right:14px;bottom:82px;text-align:center}
+}
+
 </style>
 </head>
 <body>
 <div class="app">
 <aside class="sidebar"><div class="brand"><div class="logo">F</div><span>FurniFlow</span></div><div class="nav-label">WORKSPACE</div><nav class="nav"><button class="active"><span class="ico">▦</span><span class="txt">Dashboard</span></button><button onclick="document.getElementById('inventory').scrollIntoView({behavior:'smooth'})"><span class="ico">▤</span><span class="txt">Inventory</span></button><button onclick="openModal()"><span class="ico">＋</span><span class="txt">Add product</span></button></nav><div class="nav-label">MANAGEMENT</div><nav class="nav"><button onclick="showToast('Sales module coming next')"><span class="ico">↗</span><span class="txt">Sales</span></button><button onclick="showToast('Reports module coming next')"><span class="ico">▥</span><span class="txt">Reports</span></button><button onclick="showToast('Settings coming next')"><span class="ico">⚙</span><span class="txt">Settings</span></button></nav><div class="side-bottom">Your furniture business, organised in one place.<br><b>FurniFlow v1.0</b></div></aside>
+
+<nav class="mobile-nav" aria-label="Mobile navigation">
+ <button class="active" data-tab="home" onclick="mobileGo('home',this)"><span class="m-ico">▦</span>Home</button>
+ <button data-tab="inventory" onclick="mobileGo('inventory',this)"><span class="m-ico">▤</span>Inventory</button>
+ <button data-tab="sales" onclick="mobileGo('sales',this)"><span class="m-ico">↗</span>Sales</button>
+ <button data-tab="more" onclick="openMobileMenu()"><span class="m-ico">☰</span>More</button>
+</nav>
+<div class="drawer-backdrop" id="drawerBackdrop" onclick="closeMobileMenu()"></div>
+<aside class="mobile-drawer" id="mobileDrawer" aria-label="More navigation">
+ <div class="drawer-head"><span>FurniFlow menu</span><button onclick="closeMobileMenu()" aria-label="Close menu">×</button></div>
+ <div class="drawer-group">WORKSPACE</div>
+ <button onclick="mobileGo('home')">▦ Dashboard</button>
+ <button onclick="mobileGo('inventory')">▤ Product inventory</button>
+ <button onclick="openModal();closeMobileMenu()">＋ Add product</button>
+ <div class="drawer-group">MANAGEMENT</div>
+ <button onclick="showToast('Stock In / Stock Out module coming next');closeMobileMenu()">⇅ Stock In / Stock Out</button>
+ <button onclick="showToast('Sales Management module coming next');closeMobileMenu()">↗ Sales Management</button>
+ <button onclick="showToast('Purchase Management module coming next');closeMobileMenu()">🛒 Purchase Management</button>
+ <button onclick="showToast('Customer Management module coming next');closeMobileMenu()">♙ Customer Management</button>
+ <button onclick="showToast('Supplier Management module coming next');closeMobileMenu()">♧ Supplier Management</button>
+ <button onclick="showToast('Expenses Management module coming next');closeMobileMenu()">₹ Expenses Management</button>
+ <button onclick="showToast('Profit & Loss Reports module coming next');closeMobileMenu()">▥ Profit & Loss Reports</button>
+ <button onclick="showToast('Invoice / Bill Printing module coming next');closeMobileMenu()">▧ Invoice / Bill Printing</button>
+ <button onclick="showToast('Settings coming next');closeMobileMenu()">⚙ Settings</button>
+ <div class="drawer-note">FurniFlow v1.0<br>Furniture business management</div>
+</aside>
+
 <main class="main"><header class="topbar"><div class="crumb">Workspace&nbsp; / &nbsp;<b style="color:#35413b">Dashboard</b></div><div class="user"><div class="avatar">A</div><span>Admin</span></div></header>
 <div class="content"><div class="heading"><div><h1>Good day, welcome back 👋</h1><div class="sub">Here's what's happening with your furniture store today.</div></div><button class="primary" onclick="openModal()">＋ Add product</button></div>
 <section class="stats"><div class="stat"><div class="stat-top">Total products <span class="stat-icon">▤</span></div><strong id="total">0</strong><small>Items in your catalogue</small></div><div class="stat"><div class="stat-top">Inventory value <span class="stat-icon">₹</span></div><strong id="value">Rs. 0</strong><small>Based on selling price × stock</small></div><div class="stat"><div class="stat-top">Low stock <span class="stat-icon">⚑</span></div><strong id="low">0</strong><small>Products need restocking</small></div><div class="stat"><div class="stat-top">Out of stock <span class="stat-icon">○</span></div><strong id="out">0</strong><small>Products unavailable</small></div></section>
@@ -34,5 +99,16 @@ document.getElementById("productForm").addEventListener("submit",e=>{e.preventDe
 function adjust(id,delta){let p=products.find(x=>x.id===id);p.stock=Math.max(0,p.stock+delta);save();showToast("Stock updated")}
 function removeProduct(id){let p=products.find(x=>x.id===id);if(confirm('Delete "'+p.name+'"? This cannot be undone.')){products=products.filter(x=>x.id!==id);save();showToast("Product deleted")}}
 function showToast(s){let t=document.getElementById("toast");t.textContent=s;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),2200)}
+
+function mobileGo(where,btn){
+ closeMobileMenu();
+ if(where==="home"){window.scrollTo({top:0,behavior:"smooth"});}
+ if(where==="inventory"){document.getElementById("inventory").scrollIntoView({behavior:"smooth",block:"start"});}
+ if(where==="sales"){showToast("Sales Management module coming next");}
+ document.querySelectorAll(".mobile-nav button").forEach(b=>b.classList.toggle("active",b===btn || (!btn && b.dataset.tab===where)));
+}
+function openMobileMenu(){document.getElementById("mobileDrawer").classList.add("show");document.getElementById("drawerBackdrop").classList.add("show");document.querySelectorAll(".mobile-nav button").forEach(b=>b.classList.toggle("active",b.dataset.tab==="more"));}
+function closeMobileMenu(){document.getElementById("mobileDrawer").classList.remove("show");document.getElementById("drawerBackdrop").classList.remove("show");}
+
 render();
 </script></body></html>
