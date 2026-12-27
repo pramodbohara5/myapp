@@ -13,7 +13,7 @@ main{max-width:1180px;margin:22px auto;padding:0 16px}
 .segment{display:flex;justify-content:center;align-items:center;background:transparent;border-radius:0;padding:3px;gap:3px;width:100%}
 .segment button{border:0;background:transparent;border-radius:0;padding:12px 20px;font-weight:700;color:#1265d8;cursor:default;font-size:18px}
 .segment button.active{background:transparent;color:var(--blue);box-shadow:none}
-.segment button:disabled{opacity:.4;cursor:not-allowed}
+.segment button:disabled{opacity:.4;cursor:not-allowed}.section-heading{font-size:19px;font-weight:800;color:#174a9c;text-align:center;width:100%;padding:8px 4px}
 .period{margin-left:auto}
 .typebar{display:flex;gap:10px;margin:12px 0 15px}
 .typebar button{border:1px solid var(--line);background:#fff;color:#435579;border-radius:9px;padding:11px 17px;font-weight:700;cursor:pointer}
@@ -44,7 +44,7 @@ main{max-width:1180px;margin:22px auto;padding:0 16px}
 <header><div class="logo-image-wrap"><img src="https://worldlink.com.np/wp-content/uploads/2026/08/main-thumbnail.png" alt="WorldLink logo"></div></header>
 <main>
 <div class="toolbar">
- <div class="segment" id="market"><button class="active" data-market="retail">Retail</button></div>
+ <div class="segment" id="market"><div class="section-heading">Retail for New Installation Packages</div></div>
  <div class="segment period" id="period"><button data-month="3">3M</button><button data-month="6">6M</button><button class="active" data-month="12">12M</button></div>
 </div>
 <div class="typebar" id="installType"><button class="active" data-type="new">New Installation</button><button data-type="renewal">Renewal</button></div>
