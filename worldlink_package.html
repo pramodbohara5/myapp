@@ -9,7 +9,12 @@
 header{height:66px;background:#0866ad;border-bottom:0;display:flex;align-items:center;padding:0 max(18px,calc((100% - 1180px)/2));overflow:hidden}
 .logo-image-wrap{height:66px;width:260px;overflow:hidden;position:relative;flex:none}.logo-image-wrap img{position:absolute;width:260px;height:auto;left:0;top:50%;transform:translateY(-50%);display:block}.brandline{display:none}
 main{max-width:1180px;margin:22px auto;padding:0 16px}
-.toolbar{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:nowrap;background:#fff;border:1px solid var(--line);padding:10px 14px;border-radius:13px;margin-bottom:15px}
+.toolbar{display:flex;gap:14px;align-items:stretch;justify-content:space-between;flex-wrap:nowrap;background:transparent;border:0;padding:0;border-radius:0;margin-bottom:15px}
+#market.segment,#period.segment{background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 2px 7px #182b550d;padding:9px 13px;min-height:54px}
+#market.segment{flex:1;justify-content:flex-start}
+#period.segment{flex:0 0 auto;justify-content:center;gap:7px}
+#period button{border-radius:8px;padding:9px 13px}
+#period button.active{background:#eaf2ff;color:#135bc1;box-shadow:inset 0 0 0 1px #b9d2fa}
 .segment{display:flex;justify-content:center;align-items:center;background:transparent;border-radius:0;padding:3px;gap:3px;width:auto}
 .segment button{border:0;background:transparent;border-radius:0;padding:12px 20px;font-weight:700;color:#1265d8;cursor:default;font-size:18px}
 .segment button.active{background:transparent;color:var(--blue);box-shadow:none}
@@ -36,7 +41,7 @@ main{max-width:1180px;margin:22px auto;padding:0 16px}
 .taxnote{font-size:11px;color:var(--muted);margin-top:5px}.refund{font-size:11px;color:#66738d;line-height:1.5;margin:14px 0}
 .actions{display:flex;gap:9px}.actions button{flex:1;padding:12px;border:0;border-radius:9px;font-weight:700;cursor:pointer}.print{background:var(--blue);color:#fff}.reset{background:#edf2fa;color:#435579}
 .hint{font-size:11px;color:var(--muted);line-height:1.5;margin-top:13px}
-@media(max-width:760px){#market.segment{flex:1;min-width:0;justify-content:flex-start}#market .section-heading{font-size:13px;white-space:normal;text-align:left;line-height:1.2;padding:6px 2px}#period.segment{margin-left:auto;flex:0 0 auto;white-space:nowrap}#period button{padding:9px 7px;font-size:11px}main{margin:13px auto;padding:0 11px}.layout{grid-template-columns:1fr}.summary{position:static}.period{margin-left:auto;flex:none}.toolbar{gap:5px;padding:8px 7px}.segment{flex:none}.section-heading{font-size:13px;padding:8px 2px}.segment button{flex:none;padding:11px 8px;font-size:12px}.speed-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.speed{min-height:88px}.summary{padding:16px}.typebar button{flex:1}.brandline{font-size:10px}}
+@media(max-width:760px){.toolbar{gap:9px}#market.segment,#period.segment{min-height:48px;padding:7px 9px;border-radius:10px}#market.segment{flex:1;min-width:0;justify-content:flex-start}#market .section-heading{font-size:13px;white-space:normal;text-align:left;line-height:1.2;padding:6px 2px}#period.segment{margin-left:auto;flex:0 0 auto;white-space:nowrap}#period button{padding:9px 7px;font-size:11px}main{margin:13px auto;padding:0 11px}.layout{grid-template-columns:1fr}.summary{position:static}.period{margin-left:auto;flex:none}.toolbar{gap:5px;padding:8px 7px}.segment{flex:none}.section-heading{font-size:13px;padding:8px 2px}.segment button{flex:none;padding:11px 8px;font-size:12px}.speed-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.speed{min-height:88px}.summary{padding:16px}.typebar button{flex:1}.brandline{font-size:10px}}
 @media print{header,.toolbar,.typebar,.left,.actions{display:none!important}body{background:#fff}main{margin:0;max-width:none}.layout{display:block}.summary{border:0;position:static}.summary:before{content:"WorldLink Plans and Packages";display:block;font-size:22px;font-weight:800;margin-bottom:20px}}
 
 #zoomControls{position:fixed;right:12px;bottom:16px;z-index:9999;display:flex;align-items:center;gap:7px;background:#fff;border:1px solid #cbd7e8;border-radius:30px;padding:6px 9px;box-shadow:0 3px 14px #182b5526}
