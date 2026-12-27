@@ -75,7 +75,7 @@ main{max-width:1180px;margin:22px auto;padding:0 16px}
 </main>
 <script>
 const rates={
- "65":{internet:{3:3200,6:6270,12:11200},tv:{3:3900,6:7470,12:15820}},
+ "65":{internet:{3:3200,6:6270,12:11200},tv:{3:3900,6:7470,12:13600}},
  "80":{internet:{3:3500,6:6840,12:12240},tv:{3:4200,6:8040,12:14640}},
  "100":{internet:{3:4093,6:7980,12:13526},tv:{3:4793,6:9180,12:15926}},
  "200":{internet:{3:4236,6:8472,12:16830},tv:{3:4936,6:9672,12:19230}},
@@ -97,7 +97,7 @@ function render(){
  document.getElementById("beaconDetails").textContent=Number(speed)>=80?(Number(speed)<=100?"Rental Rs. 3,390 + Rs. 1,500 refundable deposit · Up to 2":"Rental Rs. 2,260 + Rs. 1,500 refundable deposit · Up to 2"):"";
  speedBox.innerHTML="";
  Object.keys(rates).forEach(s=>{const base=rates[s][tv?"tv":"internet"][month],disc=Math.round(base*.85),rent=rental[month],total=disc+rent+dropwire+deposit+(tv?1000+rent:0);
- const b=document.createElement("button");b.className="speed"+(s===speed?" active":"");const tvBase=rates[s].tv[month],tvDisc=Math.round(tvBase*.85),tvRent=rent; b.innerHTML="<strong>"+s+" <small style='display:inline;font-size:11px'>Mbps</small></strong><small>"+money(total).replace("Rs. ","")+"</small><em>Internet only · pkg "+money(Math.round(rates[s].internet[month]*.85)).replace("Rs. ","")+"</em>"+(s==="65"?"<em style='color:#1265d8;font-weight:700'>With NetTV · pkg "+money(tvBase).replace("Rs. ","")+"</em>":"");b.onclick=()=>{speed=s;render()};speedBox.appendChild(b)});
+ const b=document.createElement("button");b.className="speed"+(s===speed?" active":"");const tvBase=rates[s].tv[month],tvDisc=Math.round(tvBase*.85),tvRent=rent; b.innerHTML="<strong>"+s+" <small style='display:inline;font-size:11px'>Mbps</small></strong><small>"+money(total).replace("Rs. ","")+"</small><em>Internet only · pkg "+money(Math.round(rates[s].internet[month]*.85)).replace("Rs. ","")+"</em>"+(s==="65"?"<em style='color:#1265d8;font-weight:700'>With NetTV · pkg "+money(tvDisc).replace("Rs. ","")+"</em>":"");b.onclick=()=>{speed=s;render()};speedBox.appendChild(b)});
  const base=rates[speed][tv?"tv":"internet"][month],discounted=Math.round(base*.85),rent=rental[month];
  const rows=[["Package charge","",discounted],["ONT rental","Device rental",rent],["ONT deposit","REFUNDABLE",deposit]];
  if(tv)rows.push(["STB rental","TV device rental",rent],["STB deposit","REFUNDABLE",1000]);
