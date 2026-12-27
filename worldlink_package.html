@@ -93,7 +93,7 @@ function render(){
  Object.keys(rates).forEach(s=>{const base=rates[s][tv?"tv":"internet"][month],disc=Math.round(base*.85),rent=rental[month],total=disc+rent+dropwire+deposit+(tv?1000+rent:0);
  const b=document.createElement("button");b.className="speed"+(s===speed?" active":"");b.innerHTML="<strong>"+s+" <small style='display:inline;font-size:11px'>Mbps</small></strong><small>"+money(total).replace("Rs. ","")+"</small><em>pkg "+money(disc).replace("Rs. ","")+"</em>";b.onclick=()=>{speed=s;render()};speedBox.appendChild(b)});
  const base=rates[speed][tv?"tv":"internet"][month],discounted=Math.round(base*.85),rent=rental[month];
- const rows=[["Package charge","",discounted],["ONT rental","Device rental",rent],["Drop-wire","Installation cable",dropwire],["ONT deposit","REFUNDABLE",deposit]];
+ const rows=[["Package charge","",discounted],["ONT rental","Device rental",rent],["ONT deposit","REFUNDABLE",deposit]];
  if(tv)rows.push(["STB rental","TV device rental",rent],["STB deposit","REFUNDABLE",1000]);
  if(beacon)rows.push(["Beacon rental ("+beacon+" ×)","Add-on service rental",beaconRent*beacon],["Beacon deposit","REFUNDABLE",beaconDeposit*beacon]);
  document.getElementById("summaryTitle").textContent=speed+" Mbps · "+month+"M";
