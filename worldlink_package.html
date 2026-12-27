@@ -1,102 +1,104 @@
 <!doctype html>
-<html lang="ne">
+<html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>WorldLink Package</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>WorldLink Plans and Packages</title>
 <style>
-:root{--blue:#0875c9;--navy:#123b60;--bg:#f3f6fa;--line:#e1e8f0;--muted:#64748b;--green:#16834a}
-*{box-sizing:border-box}body{margin:0;font-family:Arial,"Noto Sans Devanagari",sans-serif;background:var(--bg);color:#172b4d}
-header{background:#fff;border-bottom:1px solid var(--line);padding:17px 20px}.brand{max-width:1100px;margin:auto;color:var(--blue);font-size:22px;font-weight:800}.brand small{display:block;font-size:11px;letter-spacing:1px;color:#64748b;margin-top:4px}
-main{max-width:1100px;margin:22px auto;padding:0 15px}.intro{margin:0 0 15px}.intro h1{font-size:22px;margin:0 0 6px;color:var(--navy)}.intro p{margin:0;color:var(--muted);font-size:13px}
-.panel{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:0 3px 14px #183b5b0a;margin-bottom:16px}
-h2{font-size:17px;margin:0 0 14px;color:var(--navy)}
-.packages{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
-.package{border:1px solid var(--line);background:#f8fafc;border-radius:12px;padding:16px 10px;text-align:left;cursor:pointer;color:#334155;transition:.15s}
-.package strong{display:block;font-size:20px;color:var(--navy)}.package span{font-size:12px;color:var(--muted)}.package.selected{border:2px solid var(--blue);background:#eef7ff;padding:15px 9px;box-shadow:0 2px 8px #0875c91a}
-.details{display:grid;grid-template-columns:1.1fr .9fr;gap:16px}.choice-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.choice{border:1px solid var(--line);border-radius:12px;padding:14px;background:#fff;text-align:left;cursor:pointer}.choice.selected{border:2px solid var(--blue);background:#eef7ff;padding:13px}.choice b{display:block;color:var(--navy);font-size:15px}.choice small{display:block;color:var(--muted);margin-top:5px;line-height:1.4}
-.durations{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:9px}.durations button{border:1px solid var(--line);background:#f8fafc;border-radius:9px;padding:12px 6px;cursor:pointer;font-weight:700;color:#526477}.durations button.selected{border:2px solid var(--blue);background:#eef7ff;color:var(--blue);padding:11px 5px}
-.summary h2{margin-bottom:5px}.subtitle{font-size:13px;color:var(--muted);margin-bottom:12px}.item{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px dashed var(--line);font-size:13px}.item span{color:#526477}.item strong{white-space:nowrap}.total{display:flex;justify-content:space-between;align-items:center;padding:17px 0 5px;font-size:17px;font-weight:800}.total strong{font-size:24px;color:var(--navy)}.discount{color:var(--green);font-weight:700;font-size:12px;margin-top:5px}
-.note,footer{font-size:11px;color:var(--muted);line-height:1.6}.note{margin-top:14px}footer{max-width:1100px;margin:0 auto 24px;padding:0 15px}
-button:focus-visible{outline:3px solid #9ccfff;outline-offset:2px}
-@media(max-width:760px){main{margin-top:14px}.packages{grid-template-columns:repeat(2,1fr)}.details{grid-template-columns:1fr}.panel{padding:15px}.intro h1{font-size:20px}}
+:root{--blue:#1265d8;--navy:#182b55;--bg:#f2f5fc;--line:#dfe6f2;--muted:#74809a;--white:#fff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:Arial,"Noto Sans",sans-serif;color:var(--navy)}
+header{height:66px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;padding:0 max(18px,calc((100% - 1180px)/2));gap:15px}
+.logo{font-size:22px;font-weight:800;color:#174a9c}.brandline{border-left:1px solid #dce3ef;padding-left:14px;font-size:12px;font-weight:800;letter-spacing:.5px}
+main{max-width:1180px;margin:22px auto;padding:0 16px}
+.toolbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;background:#fff;border:1px solid var(--line);padding:10px;border-radius:13px;margin-bottom:15px}
+.segment{display:flex;background:#e8eef9;border-radius:10px;padding:3px;gap:3px}
+.segment button{border:0;background:transparent;border-radius:8px;padding:12px 20px;font-weight:700;color:#435579;cursor:pointer}
+.segment button.active{background:#fff;color:var(--blue);box-shadow:0 1px 5px #203b6518}
+.segment button:disabled{opacity:.4;cursor:not-allowed}
+.period{margin-left:auto}
+.typebar{display:flex;gap:10px;margin:12px 0 15px}
+.typebar button{border:1px solid var(--line);background:#fff;color:#435579;border-radius:9px;padding:11px 17px;font-weight:700;cursor:pointer}
+.typebar button.active{background:#eaf2ff;border-color:#8ab4f5;color:#135bc1}
+.layout{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(290px,.9fr);gap:16px;align-items:start}
+.left{min-width:0}.speed-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px}
+.speed{border:1px solid var(--line);background:#fff;border-radius:12px;padding:15px 12px;text-align:center;cursor:pointer;color:var(--navy);min-height:94px}
+.speed strong{display:block;font-size:20px;margin-bottom:5px}.speed small{display:block;color:#263c6a;font-size:15px;font-weight:700}.speed em{display:block;font-size:11px;color:var(--muted);font-style:normal;margin-top:5px}
+.speed.active{border:2px solid var(--blue);padding:14px 11px;background:#f5f9ff;box-shadow:0 2px 8px #1265d81c}
+.addons{background:#fff;border:1px solid var(--line);border-radius:12px;margin-top:15px;padding:16px}
+.addons h3{margin:0 0 13px;font-size:12px;letter-spacing:1px;color:var(--muted)}
+.addon-row{display:flex;align-items:center;justify-content:space-between;padding:10px 0;border-top:1px solid #edf0f6;font-size:14px}
+.addon-row small{display:block;color:var(--muted);font-size:11px;margin-top:4px}
+.qty{display:flex;align-items:center;gap:12px}.qty button{width:30px;height:30px;border:1px solid var(--line);background:#fff;border-radius:8px;color:var(--blue);font-size:18px}
+.summary{background:#fff;border:1px solid var(--line);border-radius:14px;padding:19px;position:sticky;top:12px}
+.summary h2{font-size:19px;margin:0 0 5px}.caption{font-size:12px;color:var(--muted);margin-bottom:16px}
+.line{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid #edf0f6;font-size:13px}
+.line small{display:block;color:var(--muted);font-size:11px;margin-top:4px}.line b{white-space:nowrap}
+.total{display:flex;justify-content:space-between;align-items:center;margin-top:13px;font-size:16px;font-weight:800}.total strong{font-size:25px;color:var(--blue)}
+.taxnote{font-size:11px;color:var(--muted);margin-top:5px}.refund{font-size:11px;color:#66738d;line-height:1.5;margin:14px 0}
+.actions{display:flex;gap:9px}.actions button{flex:1;padding:12px;border:0;border-radius:9px;font-weight:700;cursor:pointer}.print{background:var(--blue);color:#fff}.reset{background:#edf2fa;color:#435579}
+.hint{font-size:11px;color:var(--muted);line-height:1.5;margin-top:13px}
+@media(max-width:760px){main{margin:13px auto;padding:0 11px}.layout{grid-template-columns:1fr}.summary{position:static}.period{margin-left:0}.toolbar{gap:7px}.segment{flex:1}.segment button{flex:1;padding:11px 7px;font-size:12px}.speed-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.speed{min-height:88px}.summary{padding:16px}.typebar button{flex:1}.brandline{font-size:10px}}
+@media print{header,.toolbar,.typebar,.left,.actions{display:none!important}body{background:#fff}main{margin:0;max-width:none}.layout{display:block}.summary{border:0;position:static}.summary:before{content:"WorldLink Plans and Packages";display:block;font-size:22px;font-weight:800;margin-bottom:20px}}
 </style>
 </head>
 <body>
-<header><div class="brand">◉ WorldLink <small>PLANS AND PACKAGES</small></div></header>
+<header><div class="logo">◉ WorldLink</div><div class="brandline">PLANS AND<br>PACKAGES</div></header>
 <main>
-<div class="intro"><h1>Choose Your Internet Package</h1><p>आफ्नो चाहनाअनुसार Speed छान्नुहोस् र Package Details हेर्नुहोस्।</p></div>
-<section class="panel">
-<h2>१. Select Internet Speed</h2>
-<div class="packages" id="packages"></div>
-</section>
-<section class="panel" id="detailPanel">
-<h2 id="detailTitle">२. New Installation · 200 Mbps</h2>
-<div class="details">
-<div>
-<h2>Choose Package Type</h2>
-<div class="choice-grid">
-<button class="choice selected" data-type="internet"><b>Internet Only</b><small>इन्टरनेट मात्र, TV बिना</small></button>
-<button class="choice" data-type="tv"><b>Internet + 1 TV</b><small>इन्टरनेटसँग १ वटा TV connection</small></button>
+<div class="toolbar">
+ <div class="segment" id="market"><button class="active" data-market="retail">Retail</button><button data-market="biz">BIZ 24</button></div>
+ <div class="segment period" id="period"><button data-month="3">3M</button><button data-month="6">6M</button><button class="active" data-month="12">12M</button></div>
 </div>
-<h2 style="margin-top:20px">Choose Duration</h2>
-<div class="durations" id="durations">
-<button class="selected" data-month="3">3 Months</button>
-<button data-month="6">6 Months</button>
-<button data-month="12">12 Months</button>
+<div class="typebar" id="installType"><button class="active" data-type="new">New Installation</button><button data-type="renewal">Renewal</button></div>
+<div class="layout">
+ <section class="left">
+  <div class="speed-grid" id="speeds"></div>
+  <div class="addons">
+   <h3>ADD-ONS</h3>
+   <div class="addon-row"><div><b>TV</b><small>Up to 1 on this plan</small></div><div class="qty"><button id="tvMinus">−</button><b id="tvQty">0</b><button id="tvPlus">+</button></div></div>
+   <div class="hint">TV add-on pricing is not included until the official add-on rate is provided.</div>
+  </div>
+ </section>
+ <aside class="summary">
+  <h2 id="summaryTitle">80 Mbps · 12M</h2><div class="caption" id="summaryCaption">Retail · New Installation</div>
+  <div id="breakdown"></div>
+  <div class="total"><span>Total payable</span><strong id="total">Rs. 0</strong></div>
+  <div class="taxnote">Calculated from the rates currently saved in this package page.</div>
+  <div class="refund">Refundable ONT deposit is returned when the working device is returned. Package charge, rentals and installation charges are non-refundable.</div>
+  <div class="actions"><button class="print" onclick="window.print()">Print / Save PDF</button><button class="reset" id="reset">Reset</button></div>
+ </aside>
 </div>
-<div class="note">New Installation का लागि लागू हुने शुल्क विवरण। Dropwire charge हटाइएको छ। Refundable deposit तथा device rental समावेश छन्।</div>
-</div>
-<aside class="panel summary" style="margin:0;background:#fbfdff">
-<h2 id="chosen">200 Mbps · 12 Months</h2>
-<div class="subtitle" id="kind">Internet Only</div>
-<div id="breakdown"></div>
-<div class="total"><span>Total Payable</span><strong id="total">रु. 0</strong></div>
-<div class="discount" id="saving"></div>
-</aside>
-</div>
-</section>
 </main>
-<footer>यो calculator मा हाल उपलब्ध गराइएको package charge र शुल्क विवरण प्रयोग गरिएको छ। VAT वा अन्य थप शुल्क समावेश छैन। अन्तिम रकम ग्राहकलाई दिनुअघि आधिकारिक WorldLink quotation सँग रुजु गर्नुहोस्।</footer>
 <script>
-const usage={
- "65":{internet:{3:3200,6:6270,12:11200},tv:{3:3900,6:7470,12:13600}},
- "80":{internet:{3:3500,6:6840,12:12240},tv:{3:4200,6:8040,12:14640}},
- "100":{internet:{3:4093,6:7980,12:13526},tv:{3:4793,6:9180,12:15926}},
- "200":{internet:{3:4236,6:8472,12:16830},tv:{3:4936,6:9672,12:19230}},
- "400":{internet:{3:4850,6:9611,12:18360},tv:{3:5550,6:10811,12:20760}},
- "500":{internet:{3:4983,6:9967,12:19400},tv:{3:5683,6:11167,12:21800}},
- "600":{internet:{3:5934,6:11867,12:22600},tv:{3:6634,6:13067,12:25000}}
+const rates={
+ "65":{3:3200,6:6270,12:11200},
+ "80":{3:3500,6:6840,12:12240},
+ "100":{3:4093,6:7980,12:13526},
+ "200":{3:4236,6:8472,12:16830},
+ "400":{3:4850,6:9611,12:18360},
+ "500":{3:4983,6:9967,12:19400},
+ "600":{3:5934,6:11867,12:22600}
 };
-let speed="200",type="internet",month=12;
-const fmt=n=>"रु. "+Math.round(n).toLocaleString("en-IN");
-const packageBox=document.getElementById("packages");
-Object.keys(usage).forEach(s=>{
- const b=document.createElement("button");b.className="package";b.dataset.speed=s;
- b.innerHTML="<strong>"+s+" Mbps</strong><span>View package details →</span>";
- b.addEventListener("click",()=>{speed=s;render()});packageBox.appendChild(b);
-});
-document.querySelectorAll(".choice").forEach(b=>b.addEventListener("click",()=>{
- type=b.dataset.type;document.querySelectorAll(".choice").forEach(x=>x.classList.toggle("selected",x===b));render();
-}));
-document.querySelectorAll("#durations button").forEach(b=>b.addEventListener("click",()=>{
- month=Number(b.dataset.month);document.querySelectorAll("#durations button").forEach(x=>x.classList.toggle("selected",x===b));render();
-}));
+let speed="80",month=12,market="retail",install="new",tv=0;
+const rental={3:2260,6:1695,12:1130},deposit=1000,dropwire=0;
+const money=n=>"Rs. "+Math.round(n).toLocaleString("en-IN");
+const speedBox=document.getElementById("speeds");
 function render(){
- document.querySelectorAll(".package").forEach(b=>b.classList.toggle("selected",b.dataset.speed===speed));
- const base=usage[speed][type][month],discounted=Math.round(base*.85);
- const onuRental={3:2260,6:1695,12:1130}[month],deposit=1000;
- const rows=[["Usage charge",discounted],["Dropwire charge",0],["Refundable deposit – ONU",deposit],["ONU rental",onuRental]];
- if(type==="tv")rows.push(["Refundable deposit – STB",1000],["STB rental",onuRental]);
- const total=rows.reduce((sum,row)=>sum+row[1],0);
- document.getElementById("detailTitle").textContent="२. New Installation · "+speed+" Mbps";
- document.getElementById("chosen").textContent=speed+" Mbps · "+month+" Months";
- document.getElementById("kind").textContent=type==="tv"?"Internet + 1 TV":"Internet Only";
- document.getElementById("breakdown").innerHTML=rows.map(r=>'<div class="item"><span>'+r[0]+'</span><strong>'+fmt(r[1])+'</strong></div>').join("");
- document.getElementById("total").textContent=fmt(total);
- document.getElementById("saving").textContent="Usage charge discount: "+fmt(base-discounted);
+ speedBox.innerHTML="";
+ Object.keys(rates).forEach(s=>{const base=rates[s][month],disc=Math.round(base*.85),rent=rental[month],total=disc+rent+dropwire+deposit;
+ const b=document.createElement("button");b.className="speed"+(s===speed?" active":"");b.innerHTML="<strong>"+s+" <small style='display:inline;font-size:11px'>Mbps</small></strong><small>"+money(total).replace("Rs. ","")+"</small><em>pkg "+money(disc).replace("Rs. ","")+"</em>";b.onclick=()=>{speed=s;render()};speedBox.appendChild(b)});
+ const base=rates[speed][month],discounted=Math.round(base*.85),rent=rental[month];
+ const rows=[["Package charge","15% discount applied",discounted],["ONT rental","Device rental",rent],["Drop-wire","Installation cable",dropwire],["ONT deposit","REFUNDABLE",deposit]];
+ document.getElementById("summaryTitle").textContent=speed+" Mbps · "+month+"M";
+ document.getElementById("summaryCaption").textContent=(market==="retail"?"Retail":"BIZ 24")+" · "+(install==="new"?"New Installation":"Renewal");
+ document.getElementById("breakdown").innerHTML=rows.map(r=>'<div class="line"><div>'+r[0]+'<small>'+r[1]+'</small></div><b>'+money(r[2])+'</b></div>').join("");
+ document.getElementById("total").textContent=money(discounted+rent+dropwire+deposit);
+ document.getElementById("tvQty").textContent=tv;
 }
+document.querySelectorAll("#market button").forEach(b=>b.onclick=()=>{market=b.dataset.market;document.querySelectorAll("#market button").forEach(x=>x.classList.toggle("active",x===b));render()});
+document.querySelectorAll("#period button").forEach(b=>b.onclick=()=>{month=Number(b.dataset.month);document.querySelectorAll("#period button").forEach(x=>x.classList.toggle("active",x===b));render()});
+document.querySelectorAll("#installType button").forEach(b=>b.onclick=()=>{install=b.dataset.type;document.querySelectorAll("#installType button").forEach(x=>x.classList.toggle("active",x===b));render()});
+document.getElementById("tvPlus").onclick=()=>{tv=Math.min(1,tv+1);render()};
+document.getElementById("tvMinus").onclick=()=>{tv=Math.max(0,tv-1);render()};
+document.getElementById("reset").onclick=()=>{speed="80";month=12;market="retail";install="new";tv=0;document.querySelectorAll("#market button").forEach(b=>b.classList.toggle("active",b.dataset.market===market));document.querySelectorAll("#period button").forEach(b=>b.classList.toggle("active",Number(b.dataset.month)===month));document.querySelectorAll("#installType button").forEach(b=>b.classList.toggle("active",b.dataset.type===install));render()};
 render();
 </script>
 </body>
