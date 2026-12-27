@@ -54,7 +54,7 @@ main{max-width:1180px;margin:22px auto;padding:0 16px}
   <div class="addons">
    <h3>ADD-ONS</h3>
    <div class="addon-row"><div><b>TV</b><small>Up to 1 on this plan</small></div><div class="qty"><button id="tvMinus">−</button><b id="tvQty">0</b><button id="tvPlus">+</button></div></div>
-   <div class="hint">TV add-on pricing is not included until the official add-on rate is provided.</div>
+   <div class="hint">Internet Only र Internet + 1 TV का पुरानै छुट्टाछुट्टै package rates लागू छन्।</div>
   </div>
  </section>
  <aside class="summary">
@@ -69,13 +69,13 @@ main{max-width:1180px;margin:22px auto;padding:0 16px}
 </main>
 <script>
 const rates={
- "65":{3:3200,6:6270,12:11200},
- "80":{3:3500,6:6840,12:12240},
- "100":{3:4093,6:7980,12:13526},
- "200":{3:4236,6:8472,12:16830},
- "400":{3:4850,6:9611,12:18360},
- "500":{3:4983,6:9967,12:19400},
- "600":{3:5934,6:11867,12:22600}
+ "65":{internet:{3:3200,6:6270,12:11200},tv:{3:3900,6:7470,12:13600}},
+ "80":{internet:{3:3500,6:6840,12:12240},tv:{3:4200,6:8040,12:14640}},
+ "100":{internet:{3:4093,6:7980,12:13526},tv:{3:4793,6:9180,12:15926}},
+ "200":{internet:{3:4236,6:8472,12:16830},tv:{3:4936,6:9672,12:19230}},
+ "400":{internet:{3:4850,6:9611,12:18360},tv:{3:5550,6:10811,12:20760}},
+ "500":{internet:{3:4983,6:9967,12:19400},tv:{3:5683,6:11167,12:21800}},
+ "600":{internet:{3:5934,6:11867,12:22600},tv:{3:6634,6:13067,12:25000}}
 };
 let speed="80",month=12,market="retail",install="new",tv=0;
 const rental={3:2260,6:1695,12:1130},deposit=1000,dropwire=0;
@@ -83,21 +83,22 @@ const money=n=>"Rs. "+Math.round(n).toLocaleString("en-IN");
 const speedBox=document.getElementById("speeds");
 function render(){
  speedBox.innerHTML="";
- Object.keys(rates).forEach(s=>{const base=rates[s][month],disc=Math.round(base*.85),rent=rental[month],total=disc+rent+dropwire+deposit;
+ Object.keys(rates).forEach(s=>{const base=rates[s][tv?"tv":"internet"][month],disc=Math.round(base*.85),rent=rental[month],total=disc+rent+dropwire+deposit+(tv?1000+rent:0);
  const b=document.createElement("button");b.className="speed"+(s===speed?" active":"");b.innerHTML="<strong>"+s+" <small style='display:inline;font-size:11px'>Mbps</small></strong><small>"+money(total).replace("Rs. ","")+"</small><em>pkg "+money(disc).replace("Rs. ","")+"</em>";b.onclick=()=>{speed=s;render()};speedBox.appendChild(b)});
- const base=rates[speed][month],discounted=Math.round(base*.85),rent=rental[month];
+ const base=rates[speed][tv?"tv":"internet"][month],discounted=Math.round(base*.85),rent=rental[month];
  const rows=[["Package charge","15% discount applied",discounted],["ONT rental","Device rental",rent],["Drop-wire","Installation cable",dropwire],["ONT deposit","REFUNDABLE",deposit]];
+ if(tv)rows.push(["STB rental","TV device rental",rent],["STB deposit","REFUNDABLE",1000]);
  document.getElementById("summaryTitle").textContent=speed+" Mbps · "+month+"M";
  document.getElementById("summaryCaption").textContent=(market==="retail"?"Retail":"BIZ 24")+" · "+(install==="new"?"New Installation":"Renewal");
  document.getElementById("breakdown").innerHTML=rows.map(r=>'<div class="line"><div>'+r[0]+'<small>'+r[1]+'</small></div><b>'+money(r[2])+'</b></div>').join("");
- document.getElementById("total").textContent=money(discounted+rent+dropwire+deposit);
- document.getElementById("tvQty").textContent=tv;
+ document.getElementById("total").textContent=money(rows.reduce((sum,row)=>sum+row[2],0));
+ document.getElementById("tvQty").textContent=tv?"1 TV":"0";
 }
 document.querySelectorAll("#market button").forEach(b=>b.onclick=()=>{market=b.dataset.market;document.querySelectorAll("#market button").forEach(x=>x.classList.toggle("active",x===b));render()});
 document.querySelectorAll("#period button").forEach(b=>b.onclick=()=>{month=Number(b.dataset.month);document.querySelectorAll("#period button").forEach(x=>x.classList.toggle("active",x===b));render()});
 document.querySelectorAll("#installType button").forEach(b=>b.onclick=()=>{install=b.dataset.type;document.querySelectorAll("#installType button").forEach(x=>x.classList.toggle("active",x===b));render()});
-document.getElementById("tvPlus").onclick=()=>{tv=Math.min(1,tv+1);render()};
-document.getElementById("tvMinus").onclick=()=>{tv=Math.max(0,tv-1);render()};
+document.getElementById("tvPlus").onclick=()=>{tv=1;render()};
+document.getElementById("tvMinus").onclick=()=>{tv=0;render()};
 document.getElementById("reset").onclick=()=>{speed="80";month=12;market="retail";install="new";tv=0;document.querySelectorAll("#market button").forEach(b=>b.classList.toggle("active",b.dataset.market===market));document.querySelectorAll("#period button").forEach(b=>b.classList.toggle("active",Number(b.dataset.month)===month));document.querySelectorAll("#installType button").forEach(b=>b.classList.toggle("active",b.dataset.type===install));render()};
 render();
 </script>
