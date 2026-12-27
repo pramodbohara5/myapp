@@ -97,11 +97,12 @@ function render(){
  document.getElementById("tvQty").textContent=tv;
  document.getElementById("beaconDetails").textContent=Number(speed)>=80?(Number(speed)<=100?"Rental Rs. 3,390 + Rs. 1,500 refundable deposit · Up to 2":"Rental Rs. 2,260 + Rs. 1,500 refundable deposit · Up to 2"):"";
  speedBox.innerHTML="";
+ const isRenewal=String(install).trim().toLowerCase()==="renewal";
  const selectedPackageType=tv>0?"tv":"internet";
  Object.keys(rates).forEach(s=>{
   const usageCharge=Math.round(rates[s][selectedPackageType][month]*.85);
   const rent=rental[month];
-  const cardTotal=install==="renewal"?usageCharge:usageCharge+rent+dropwire+deposit+(tv?1000+rent:0);
+  const cardTotal=isRenewal?usageCharge:usageCharge+rent+dropwire+deposit+(tv?1000+rent:0);
   const b=document.createElement("button");
   b.className="speed"+(s===speed?" active":"");
   b.innerHTML="<strong>"+s+" <small style='display:inline;font-size:11px'>Mbps</small></strong><small>"+money(cardTotal).replace("Rs. ","")+"</small><em>Usage Charge - "+money(usageCharge).replace("Rs. ","")+"/-</em>";
@@ -112,7 +113,7 @@ function render(){
  const discountedUsageCharge=Math.round(rates[speed][selectedUsageType][month]*.85);
  const rent=rental[month];
  const rows=[["Usage Charge",tv?"Internet + NetTV":"Internet Only",discountedUsageCharge]];
- if(install!=="renewal"){
+ if(!isRenewal){
   rows.push(["ONT rental","Device rental",rent],["ONT deposit","REFUNDABLE",deposit]);
   if(tv)rows.push(["STB rental","TV device rental",rent],["STB deposit","REFUNDABLE",1000]);
   if(beacon)rows.push(["Beacon rental ("+beacon+" ×)","Add-on service rental",beaconRent*beacon],["Beacon deposit","REFUNDABLE",beaconDeposit*beacon]);
