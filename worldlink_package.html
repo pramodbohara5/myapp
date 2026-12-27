@@ -32,7 +32,7 @@ button:focus-visible{outline:3px solid #9ccfff;outline-offset:2px}
 <div class="packages" id="packages"></div>
 </section>
 <section class="panel" id="detailPanel">
-<h2 id="detailTitle">२. Package Details · 200 Mbps</h2>
+<h2 id="detailTitle">२. New Installation · 200 Mbps</h2>
 <div class="details">
 <div>
 <h2>Choose Package Type</h2>
@@ -46,7 +46,7 @@ button:focus-visible{outline:3px solid #9ccfff;outline-offset:2px}
 <button data-month="6">6 Months</button>
 <button data-month="12">12 Months</button>
 </div>
-<div class="note">Usage charge मा १५% discount गणना गरिएको छ। Dropwire charge हटाइएको छ। Refundable deposit तथा device rental समावेश छन्।</div>
+<div class="note">New Installation का लागि लागू हुने शुल्क विवरण। Dropwire charge हटाइएको छ। Refundable deposit तथा device rental समावेश छन्।</div>
 </div>
 <aside class="panel summary" style="margin:0;background:#fbfdff">
 <h2 id="chosen">200 Mbps · 12 Months</h2>
@@ -85,17 +85,17 @@ document.querySelectorAll("#durations button").forEach(b=>b.addEventListener("cl
 }));
 function render(){
  document.querySelectorAll(".package").forEach(b=>b.classList.toggle("selected",b.dataset.speed===speed));
- const base=usage[speed][type][month],discounted=Math.round(base*.85);
+ const base=usage[speed][type][month];
  const onuRental={3:2260,6:1695,12:1130}[month],deposit=1000;
- const rows=[["Usage charge (15% discount)",discounted],["Dropwire charge",0],["Refundable deposit – ONU",deposit],["ONU rental",onuRental]];
+ const rows=[["Usage charge",base],["Dropwire charge",0],["Refundable deposit – ONU",deposit],["ONU rental",onuRental]];
  if(type==="tv")rows.push(["Refundable deposit – STB",1000],["STB rental",onuRental]);
  const total=rows.reduce((sum,row)=>sum+row[1],0);
- document.getElementById("detailTitle").textContent="२. Package Details · "+speed+" Mbps";
+ document.getElementById("detailTitle").textContent="२. New Installation · "+speed+" Mbps";
  document.getElementById("chosen").textContent=speed+" Mbps · "+month+" Months";
  document.getElementById("kind").textContent=type==="tv"?"Internet + 1 TV":"Internet Only";
  document.getElementById("breakdown").innerHTML=rows.map(r=>'<div class="item"><span>'+r[0]+'</span><strong>'+fmt(r[1])+'</strong></div>').join("");
  document.getElementById("total").textContent=fmt(total);
- document.getElementById("saving").textContent="Usage charge discount: "+fmt(base-discounted);
+ document.getElementById("saving").textContent="";
 }
 render();
 </script>
