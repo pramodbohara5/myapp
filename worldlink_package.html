@@ -85,9 +85,9 @@ document.querySelectorAll("#durations button").forEach(b=>b.addEventListener("cl
 }));
 function render(){
  document.querySelectorAll(".package").forEach(b=>b.classList.toggle("selected",b.dataset.speed===speed));
- const base=usage[speed][type][month];
+ const base=usage[speed][type][month],discounted=Math.round(base*.85);
  const onuRental={3:2260,6:1695,12:1130}[month],deposit=1000;
- const rows=[["Usage charge",base],["Dropwire charge",0],["Refundable deposit – ONU",deposit],["ONU rental",onuRental]];
+ const rows=[["Usage charge",discounted],["Dropwire charge",0],["Refundable deposit – ONU",deposit],["ONU rental",onuRental]];
  if(type==="tv")rows.push(["Refundable deposit – STB",1000],["STB rental",onuRental]);
  const total=rows.reduce((sum,row)=>sum+row[1],0);
  document.getElementById("detailTitle").textContent="२. New Installation · "+speed+" Mbps";
@@ -95,7 +95,7 @@ function render(){
  document.getElementById("kind").textContent=type==="tv"?"Internet + 1 TV":"Internet Only";
  document.getElementById("breakdown").innerHTML=rows.map(r=>'<div class="item"><span>'+r[0]+'</span><strong>'+fmt(r[1])+'</strong></div>').join("");
  document.getElementById("total").textContent=fmt(total);
- document.getElementById("saving").textContent="";
+ document.getElementById("saving").textContent="Usage charge discount: "+fmt(base-discounted);
 }
 render();
 </script>
