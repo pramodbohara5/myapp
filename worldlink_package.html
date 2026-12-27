@@ -47,7 +47,7 @@ main{max-width:1180px;margin:22px auto;padding:0 16px}
  <div class="segment" id="market"><button class="active" data-market="retail">Retail</button><button data-market="biz">BIZ 24</button></div>
  <div class="segment period" id="period"><button data-month="3">3M</button><button data-month="6">6M</button><button class="active" data-month="12">12M</button></div>
 </div>
-<div class="typebar" id="installType"><button class="active" data-type="new">New Installation</button><button data-type="renewal">Renewal</button></div>
+<div class="typebar" id="planType"><button class="active" data-plan="internet">Internet Only</button><button data-plan="tv">Internet + 1 TV</button></div><div class="typebar" id="installType"><button class="active" data-type="new">New Installation</button><button data-type="renewal">Renewal</button></div>
 <div class="layout">
  <section class="left">
   <div class="speed-grid" id="speeds"></div>
@@ -89,17 +89,17 @@ function render(){
  const rows=[["Package charge","15% discount applied",discounted],["ONT rental","Device rental",rent],["Drop-wire","Installation cable",dropwire],["ONT deposit","REFUNDABLE",deposit]];
  if(tv)rows.push(["STB rental","TV device rental",rent],["STB deposit","REFUNDABLE",1000]);
  document.getElementById("summaryTitle").textContent=speed+" Mbps · "+month+"M";
- document.getElementById("summaryCaption").textContent=(market==="retail"?"Retail":"BIZ 24")+" · "+(install==="new"?"New Installation":"Renewal");
+ document.getElementById("summaryCaption").textContent=(market==="retail"?"Retail":"BIZ 24")+" · "+(install==="new"?"New Installation":"Renewal")+" · "+(tv?"Internet + 1 TV":"Internet Only");
  document.getElementById("breakdown").innerHTML=rows.map(r=>'<div class="line"><div>'+r[0]+'<small>'+r[1]+'</small></div><b>'+money(r[2])+'</b></div>').join("");
  document.getElementById("total").textContent=money(rows.reduce((sum,row)=>sum+row[2],0));
- document.getElementById("tvQty").textContent=tv?"1 TV":"0";
+ document.getElementById("summaryCaption").textContent=(market==="retail"?"Retail":"BIZ 24")+" · "+(install==="new"?"New Installation":"Renewal")+" · "+(tv?"Internet + 1 TV":"Internet Only");
 }
 document.querySelectorAll("#market button").forEach(b=>b.onclick=()=>{market=b.dataset.market;document.querySelectorAll("#market button").forEach(x=>x.classList.toggle("active",x===b));render()});
 document.querySelectorAll("#period button").forEach(b=>b.onclick=()=>{month=Number(b.dataset.month);document.querySelectorAll("#period button").forEach(x=>x.classList.toggle("active",x===b));render()});
 document.querySelectorAll("#installType button").forEach(b=>b.onclick=()=>{install=b.dataset.type;document.querySelectorAll("#installType button").forEach(x=>x.classList.toggle("active",x===b));render()});
 document.getElementById("tvPlus").onclick=()=>{tv=1;render()};
 document.getElementById("tvMinus").onclick=()=>{tv=0;render()};
-document.getElementById("reset").onclick=()=>{speed="80";month=12;market="retail";install="new";tv=0;document.querySelectorAll("#market button").forEach(b=>b.classList.toggle("active",b.dataset.market===market));document.querySelectorAll("#period button").forEach(b=>b.classList.toggle("active",Number(b.dataset.month)===month));document.querySelectorAll("#installType button").forEach(b=>b.classList.toggle("active",b.dataset.type===install));render()};
+document.getElementById("reset").onclick=()=>{speed="80";month=12;market="retail";install="new";tv=0;document.querySelectorAll("#market button").forEach(b=>b.classList.toggle("active",b.dataset.market===market));document.querySelectorAll("#period button").forEach(b=>b.classList.toggle("active",Number(b.dataset.month)===month));document.querySelectorAll("#installType button").forEach(b=>b.classList.toggle("active",b.dataset.type===install));document.querySelectorAll("#planType button").forEach(b=>b.classList.toggle("active",(b.dataset.plan==="tv")===!!tv));render()};
 render();
 </script>
 </body>
