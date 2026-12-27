@@ -101,7 +101,7 @@ function render(){
  Object.keys(rates).forEach(s=>{
   const usageCharge=Math.round(rates[s][selectedPackageType][month]*.85);
   const rent=rental[month];
-  const cardTotal=usageCharge+rent+dropwire+deposit+(tv?1000+rent:0);
+  const cardTotal=install==="renewal"?usageCharge:usageCharge+rent+dropwire+deposit+(tv?1000+rent:0);
   const b=document.createElement("button");
   b.className="speed"+(s===speed?" active":"");
   b.innerHTML="<strong>"+s+" <small style='display:inline;font-size:11px'>Mbps</small></strong><small>"+money(cardTotal).replace("Rs. ","")+"</small><em>Usage Charge - "+money(usageCharge).replace("Rs. ","")+"/-</em>";
@@ -111,9 +111,12 @@ function render(){
  const selectedUsageType=tv>0?"tv":"internet";
  const discountedUsageCharge=Math.round(rates[speed][selectedUsageType][month]*.85);
  const rent=rental[month];
- const rows=[["Usage Charge",tv?"Internet + NetTV":"Internet Only",discountedUsageCharge],["ONT rental","Device rental",rent],["ONT deposit","REFUNDABLE",deposit]];
- if(tv)rows.push(["STB rental","TV device rental",rent],["STB deposit","REFUNDABLE",1000]);
- if(beacon)rows.push(["Beacon rental ("+beacon+" ×)","Add-on service rental",beaconRent*beacon],["Beacon deposit","REFUNDABLE",beaconDeposit*beacon]);
+ const rows=[["Usage Charge",tv?"Internet + NetTV":"Internet Only",discountedUsageCharge]];
+ if(install!=="renewal"){
+  rows.push(["ONT rental","Device rental",rent],["ONT deposit","REFUNDABLE",deposit]);
+  if(tv)rows.push(["STB rental","TV device rental",rent],["STB deposit","REFUNDABLE",1000]);
+  if(beacon)rows.push(["Beacon rental ("+beacon+" ×)","Add-on service rental",beaconRent*beacon],["Beacon deposit","REFUNDABLE",beaconDeposit*beacon]);
+ }
  document.getElementById("summaryTitle").textContent=speed+" Mbps · "+month+"M";
  document.getElementById("summaryCaption").textContent=(market==="retail"?"Retail":"BIZ 24")+" · "+(install==="new"?"New Installation":"Renewal")+" · "+(tv?"Internet + 1 TV":"Internet Only");
  document.getElementById("breakdown").innerHTML=rows.map(r=>'<div class="line"><div>'+r[0]+(r[1]?'<small>'+r[1]+'</small>':'')+'</div><b>'+money(r[2])+'</b></div>').join("");
