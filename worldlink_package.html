@@ -6,8 +6,8 @@
 <style>
 :root{--blue:#1265d8;--navy:#182b55;--bg:#f2f5fc;--line:#dfe6f2;--muted:#74809a;--white:#fff}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:Arial,"Noto Sans",sans-serif;color:var(--navy)}
-header{height:66px;background:#0066b3;border-bottom:0;display:flex;align-items:center;padding:0 max(18px,calc((100% - 1180px)/2));gap:9px}
-.logo{display:flex;align-items:center;gap:8px;font-size:30px;font-weight:800;letter-spacing:-1px;color:#fff;line-height:1}.logo-mark{width:34px;height:34px;flex:none;display:block}.brandline{display:none}
+header{height:66px;background:#0866ad;border-bottom:0;display:flex;align-items:center;padding:0 max(18px,calc((100% - 1180px)/2));overflow:hidden}
+.logo-image-wrap{height:66px;width:260px;overflow:hidden;position:relative;flex:none}.logo-image-wrap img{position:absolute;width:260px;height:auto;left:0;top:50%;transform:translateY(-50%);display:block}.brandline{display:none}
 main{max-width:1180px;margin:22px auto;padding:0 16px}
 .toolbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;background:#fff;border:1px solid var(--line);padding:10px;border-radius:13px;margin-bottom:15px}
 .segment{display:flex;justify-content:center;align-items:center;background:transparent;border-radius:0;padding:3px;gap:3px;width:100%}
@@ -41,7 +41,7 @@ main{max-width:1180px;margin:22px auto;padding:0 16px}
 </style>
 </head>
 <body>
-<header><div class="logo"><svg class="logo-mark" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#fff"/><path d="M20 1 A19 19 0 0 1 39 20 H20Z" fill="#0066b3"/><path d="M20 20H39A19 19 0 0 1 20 39Z" fill="#0066b3"/><path d="M20 20V39A19 19 0 0 1 1 20Z" fill="#fff"/><path d="M20 5V20H35" fill="none" stroke="#0066b3" stroke-width="2.3"/><path d="M20 20V35" fill="none" stroke="#0066b3" stroke-width="2.3"/></svg><span>WorldLink</span></div></header>
+<header><div class="logo-image-wrap"><img src="https://worldlink.com.np/wp-content/uploads/2026/08/main-thumbnail.png" alt="WorldLink logo"></div></header>
 <main>
 <div class="toolbar">
  <div class="segment" id="market"><button class="active" data-market="retail">Retail</button></div>
