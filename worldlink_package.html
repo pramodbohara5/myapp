@@ -94,12 +94,12 @@ function render(){
  Object.keys(rates).forEach(s=>{const base=rates[s][tv?"tv":"internet"][month],disc=Math.round(base*.85),rent=rental[month],total=disc+rent+dropwire+deposit+(tv?1000+rent:0);
  const b=document.createElement("button");b.className="speed"+(s===speed?" active":"");b.innerHTML="<strong>"+s+" <small style='display:inline;font-size:11px'>Mbps</small></strong><small>"+money(total).replace("Rs. ","")+"</small><em>pkg "+money(disc).replace("Rs. ","")+"</em>";b.onclick=()=>{speed=s;render()};speedBox.appendChild(b)});
  const base=rates[speed][tv?"tv":"internet"][month],discounted=Math.round(base*.85),rent=rental[month];
- const rows=[["Package charge","15% discount applied",discounted],["ONT rental","Device rental",rent],["Drop-wire","Installation cable",dropwire],["ONT deposit","REFUNDABLE",deposit]];
+ const rows=[["Package charge","",discounted],["ONT rental","Device rental",rent],["Drop-wire","Installation cable",dropwire],["ONT deposit","REFUNDABLE",deposit]];
  if(tv)rows.push(["STB rental","TV device rental",rent],["STB deposit","REFUNDABLE",1000]);
  if(beacon)rows.push(["Beacon rental","Add-on service rental",beaconRent],["Beacon deposit","REFUNDABLE",beaconDeposit]);
  document.getElementById("summaryTitle").textContent=speed+" Mbps · "+month+"M";
  document.getElementById("summaryCaption").textContent=(market==="retail"?"Retail":"BIZ 24")+" · "+(install==="new"?"New Installation":"Renewal")+" · "+(tv?"Internet + 1 TV":"Internet Only");
- document.getElementById("breakdown").innerHTML=rows.map(r=>'<div class="line"><div>'+r[0]+'<small>'+r[1]+'</small></div><b>'+money(r[2])+'</b></div>').join("");
+ document.getElementById("breakdown").innerHTML=rows.map(r=>'<div class="line"><div>'+r[0]+(r[1]?'<small>'+r[1]+'</small>':'')+'</div><b>'+money(r[2])+'</b></div>').join("");
  document.getElementById("total").textContent=money(rows.reduce((sum,row)=>sum+row[2],0));
  document.getElementById("summaryCaption").textContent=(market==="retail"?"Retail":"BIZ 24")+" · "+(install==="new"?"New Installation":"Renewal")+" · "+(tv?"Internet + 1 TV":"Internet Only");
 }
