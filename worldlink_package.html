@@ -44,15 +44,11 @@ main{max-width:1180px;margin:22px auto;padding:0 16px}
 @media(max-width:760px){.toolbar{gap:9px}#market.segment,#period.segment{min-height:48px;padding:7px 9px;border-radius:10px}#market.segment{flex:1;min-width:0;justify-content:flex-start}#market .section-heading{font-size:13px;white-space:normal;text-align:left;line-height:1.2;padding:6px 2px}#period.segment{margin-left:auto;flex:0 0 auto;white-space:nowrap}#period button{padding:9px 7px;font-size:11px}main{margin:13px auto;padding:0 11px}.layout{grid-template-columns:1fr}.summary{position:static}.period{margin-left:auto;flex:none}.toolbar{gap:5px;padding:8px 7px}.segment{flex:none}.section-heading{font-size:13px;padding:8px 2px}.segment button{flex:none;padding:11px 8px;font-size:12px}.speed-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.speed{min-height:88px}.summary{padding:16px}.typebar button{flex:1}.brandline{font-size:10px}}
 @media print{header,.toolbar,.typebar,.left,.actions{display:none!important}body{background:#fff}main{margin:0;max-width:none}.layout{display:block}.summary{border:0;position:static}.summary:before{content:"WorldLink Plans and Packages";display:block;font-size:22px;font-weight:800;margin-bottom:20px}}
 
-#zoomControls{position:fixed;right:12px;bottom:16px;z-index:9999;display:flex;align-items:center;gap:7px;background:#fff;border:1px solid #cbd7e8;border-radius:30px;padding:6px 9px;box-shadow:0 3px 14px #182b5526}
-#zoomControls button{width:38px;height:38px;border:0;border-radius:50%;background:#1265d8;color:#fff;font-size:25px;line-height:1;cursor:pointer}
-#zoomLevel{min-width:42px;text-align:center;font-size:12px;font-weight:700;color:#182b55}
-@media print{#zoomControls{display:none!important}}
 </style>
 </head>
 <body>
 <header><div class="logo-image-wrap"><img src="https://worldlink.com.np/wp-content/uploads/2026/08/main-thumbnail.png" alt="WorldLink logo"></div></header>
-<div id="zoomControls" aria-label="Page zoom"><button type="button" id="zoomOut" aria-label="Zoom out">−</button><span id="zoomLevel">100%</span><button type="button" id="zoomIn" aria-label="Zoom in">+</button></div>
+
 <main>
 <div class="toolbar">
  <div class="segment" id="market"><div class="section-heading">Retail for New Installation Packages</div></div>
@@ -131,10 +127,6 @@ document.getElementById("beaconPlus").onclick=()=>{if(Number(speed)>=80&&beacon<
 document.getElementById("beaconMinus").onclick=()=>{if(beacon>0){beacon--;render()}};
 document.getElementById("reset").onclick=()=>{speed="80";month=12;market="retail";install="new";tv=0;beacon=0;document.querySelectorAll("#market button").forEach(b=>b.classList.toggle("active",b.dataset.market===market));document.querySelectorAll("#period button").forEach(b=>b.classList.toggle("active",Number(b.dataset.month)===month));document.querySelectorAll("#installType button").forEach(b=>b.classList.toggle("active",b.dataset.type===install));render()};
 render();
-let pageZoom=100;
-function setPageZoom(next){pageZoom=Math.max(70,Math.min(160,next));document.documentElement.style.zoom=(pageZoom/100);document.getElementById("zoomLevel").textContent=pageZoom+"%";}
-document.getElementById("zoomIn").addEventListener("click",()=>setPageZoom(pageZoom+10));
-document.getElementById("zoomOut").addEventListener("click",()=>setPageZoom(pageZoom-10));
 </script>
 </body>
 </html>
