@@ -101,7 +101,7 @@ function render(){
  const isRenewal=String(install).trim().toLowerCase()==="renewal";
  const selectedPackageType=tv>0?"tv":"internet";
  Object.keys(rates).forEach(s=>{
-  const discountRate=(Number(s)===80||Number(s)>=400)?0.90:0.85;
+  const discountRate=Number(s)===80?0.90:0.85;
   const usageCharge=Math.round(rates[s][selectedPackageType][month]*discountRate);
   const rent=rental[month];
   const cardTotal=isRenewal?usageCharge:usageCharge+rent+dropwire+deposit+(tv?1000+rent:0);
@@ -112,7 +112,7 @@ function render(){
   speedBox.appendChild(b);
  });
  const selectedUsageType=tv>0?"tv":"internet";
- const selectedDiscountRate=(Number(speed)===80||Number(speed)>=400)?0.90:0.85;
+ const selectedDiscountRate=Number(speed)===80?0.90:0.85;
  const discountedUsageCharge=Math.round(rates[speed][selectedUsageType][month]*selectedDiscountRate);
  const rent=rental[month];
  const rows=[["Usage Charge",tv?"Internet + NetTV":"Internet Only",discountedUsageCharge]];
